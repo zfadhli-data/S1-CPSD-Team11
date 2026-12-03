@@ -97,5 +97,71 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2419593-kafe-zubair",
+    "name": "Kafe Mahallah Zubair",
+    "location": "Mahallah Zubair, Ground Floor",
+    "openHours": "11:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2419593-z1",
+        "name": "Shawarma",
+        "description": "Middle Eastern spiced grilled meat wrapped in warm pita bread with garlic sauce",
+        "price": 8.5,
+        "category": "Wraps",
+        "available": true
+      },
+      {
+        "id": "2419593-z2",
+        "name": "Chicken Wrap",
+        "description": "Crispy grilled chicken strips with fresh lettuce, tomatoes and creamy mayo in tortilla",
+        "price": 7.5,
+        "category": "Wraps",
+        "available": true
+      },
+      {
+        "id": "2419593-z3",
+        "name": "Nasi Ayam",
+        "description": "Fragrant steamed chicken rice served with roasted chicken, soup and chili sauce",
+        "price": 7.0,
+        "category": "Rice",
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "2419593-kafe-safiyyah",
+    "name": "Kafe Mahallah Safiyyah",
+    "location": "Mahallah Safiyyah, Ground Floor",
+    "openHours": "6:00 pm - 1:00 am",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2419593-s1",
+        "name": "Mee Tarik",
+        "description": "Hand-pulled noodles in rich beef broth with sliced beef and chili oil",
+        "price": 8.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2419593-s2",
+        "name": "Pasta Carbonara",
+        "description": "Creamy mushroom and chicken ham spaghetti topped with parmesan cheese",
+        "price": 8.5,
+        "category": "Pasta",
+        "available": true
+      },
+      {
+        "id": "2419593-s3",
+        "name": "Pizza",
+        "description": "Freshly baked personal pizza topped with melted mozzarella, chicken pepperoni and herbs",
+        "price": 11.0,
+        "category": "Western",
+        "available": true
+      }
+    ]
   }
 ]
