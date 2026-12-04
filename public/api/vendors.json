@@ -97,5 +97,30 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2413645-pinggan-panas",
+    "name": "Pinggan Panas",
+    "location": "KICT, IIUM Gombak",
+    "openHours": "8:00 am - 6:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2413645-1",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fragrant village fried rice served hot",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2413645-2",
+        "name": "Teh Tarik Ais",
+        "description": "Pulled milk tea over ice",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
   }
 ]
