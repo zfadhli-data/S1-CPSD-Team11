@@ -8,3 +8,4 @@ Live: https://campuseats-team11.web.app
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair & Kafe Mahallah Safiyyah | — | `shop-2419593` | — |
 | 2413645 | Syaqeeb | Member | Pinggan Panas | Favourites | `feature-favourites` | `src/features/favourites` |
+| 2413645 | Ahmad Irfan Bin Mohd Hasan Basri | Member | Kafe Hasan Basri | Queue Estimator | `feature-queueEstimator` | - |
