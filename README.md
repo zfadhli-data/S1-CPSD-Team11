@@ -4,6 +4,7 @@ Live: https://campuseats-team11.web.app
 
 ## Members
 
-| Matric  | Role   | Shop          | Feature    | Branch             | Folder                  |
-| ------- | ------ | ------------- | ---------- | ------------------ | ----------------------- |
-| 2413645 | Member | Pinggan Panas | Favourites | feature-favourites | src/features/favourites |
+| Matric | Name | Role | Shop | Feature | Branch | Folder |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair & Kafe Mahallah Safiyyah | — | `shop-2419593` | — |
+| 2413645 | Syaqeeb | Member | Pinggan Panas | Favourites | `feature-favourites` | `src/features/favourites` |
