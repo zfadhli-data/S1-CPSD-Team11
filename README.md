@@ -1,6 +1,10 @@
-# CampusEats — Team 11
+# S1-CPSD-Team11 — Section 1 Group 11
 
-## Group Members 
+Live: https://campuseats-team11.web.app
 
-| Name                        | Matric  | Shop                        | Feature | Branch | Folder |
-|CHE ZULFADHLI BIN CHE RUSLAN | 2419593 | Kafe Zubair & Kafe Safiyyah | :------ | shop-2419593 | :----- |
+## Members
+
+| Matric | Name | Role | Shop | Feature | Branch | Folder |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair & Kafe Mahallah Safiyyah | — | `shop-2419593` | — |
+| 2413645 | Syaqeeb | Member | Pinggan Panas | Favourites | `feature-favourites` | `src/features/favourites` |
