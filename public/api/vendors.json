@@ -261,5 +261,78 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2412181-Stall-1",
+    "name": "Haddif Western Chef",
+    "location": "Mahallah Faruq, Block A",
+    "openHours": "6:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2412181-menu-1",
+        "name": "Spaghetti Carbonara",
+        "description": "Noodle with white creamy sauce",
+        "price": 3.0,
+        "category": "Noodle",
+        "available": true
+      },
+      {
+        "id": "2412181-menu-2",
+        "name": "Meatball",
+        "description": "Meatball with sauce",
+        "price": 2.0,
+        "category": "Side Dish",
+        "available": false
+      },
+      {
+        "id": "2412181-menu-3",
+        "name": "Mango Yogurt",
+        "description": "Water that contains mango and yogurt, ice too",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412181-menu-4",
+        "name": "Strawberry Yogurt",
+        "description": "Drink with strawberry taste and yogurt combined",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412181-menu-5",
+        "name": "Potato Bowl",
+        "description": "Potatoes with delicious sauce",
+        "price": 6.0,
+        "category": "Side Dish",
+        "available": false
+      },
+      {
+        "id": "2412181-menu-6",
+        "name": "Spaghetti Bolognese",
+        "description": "Noodle with red spicy sauce",
+        "price": 3.0,
+        "category": "Noodle",
+        "available": true
+      },
+      {
+        "id": "2412181-menu-7",
+        "name": "Watermelon Juice",
+        "description": "Blended watermelon with ice",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412181-menu-8",
+        "name": "Mee Sup",
+        "description": "Noodle with clear soup",
+        "price": 3.0,
+        "category": "Noodle",
+        "available": true
+      }
+    ]
   }
 ]
