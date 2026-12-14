@@ -1,6 +1,6 @@
 // Feature: favourites page — 2413645
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../../firebase.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -69,7 +69,7 @@ function FavouritesPage() {
             )}
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-outline"
               onClick={() => toggleFavourite(item)}
             >
               Remove ★
