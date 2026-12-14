@@ -19,7 +19,7 @@ function FavouriteButton({ item }) {
   return (
     <button
       type="button"
-      className="btn btn-secondary"
+      className="btn btn-outline"
       aria-pressed={saved}
       onClick={() => toggleFavourite(item)}
     >
