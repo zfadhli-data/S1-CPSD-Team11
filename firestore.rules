@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Feature: favourites owner 2413645
+    // Only the signed-in user can read or write their own favourite items.
+    match /users/{userId}/favourites/{itemId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
