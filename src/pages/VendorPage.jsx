@@ -3,6 +3,7 @@ import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { CategoryFilter, useCategoryFilter } from '../features/category-filter' // 2412181
+import { QueueEstimator } from '../features/queue-estimator' // 2413483
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -29,6 +30,7 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <QueueEstimator shopId={vendor.id} /> {/* 2413483 */}
       <CategoryFilter categories={categories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} /> {/* 2412181 */}
       <MenuList items={filteredItems} /> {/* 2412181 */}
     </section>
