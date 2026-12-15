@@ -13,3 +13,14 @@ Week 10-12 (Feature: Category Filter - v1.0)
 - What was asked for: Ask to build a Category Filter feature inside 'src/features/category-filter/' and way to connect it to 'VendorPage.jsx'
 - What was kept, changed, or rejected (with reasoning): Keep the three new filter files inside 'src/features/category-filter'. Instead of replacing the whole 'VendorPage.jsx', i only add a few lines of code so i wouldnt mess with the entire page code.
 - One thing the AI got wrong (and the fix): It told me to put the new filter hook at wrong location which making the web broke and the screen become white, after checking the console, i correct the problem by placing 2 lines of code at their proper place.
+
+
+2. 2419593 - CHE ZULFADHLI BIN CHE RUSLAN
+
+Week 10-12 (Feature: Order Notes - v1.0)
+- Tool(s) used: Gemini
+- What was asked for: Asked how to separate the Order Notes feature into `.js`, `.jsx`, and `.css` files inside `src/features/order-notes/`, integrate quick-select special request chips (`No bag`, `No cutlery`) into `CartItem.jsx` and `CartPage.jsx`, save notes to Firestore (`orderNotes`), and configure `firestore.rules`.
+
+- What was kept, changed, or rejected (with reasoning): Kept the modular files (`OrderNoteInput.jsx`, `OrderNoteDisplay.jsx`, `orderNoteService.js`) inside `src/features/order-notes/` and placed the CSS in `src/index.css` to avoid extra style file clutter. Rejected the initial large `textarea` layout because it broke the cart price alignment, replacing it with a compact single-line input and two quick-select buttons per cart item.
+
+- One thing the AI got wrong (and the fix): The initial `OrderNoteInput` used a relative CSS import (`../index.css`) from two folders deep and a large textarea that squeezed the item price into two lines; I fixed the import path and switched to the compact `.item-special-request` input styling so each cart line stayed aligned.
