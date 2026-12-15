@@ -10,6 +10,8 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import SeedPage from './pages/SeedPage.jsx'
+import { FavouritesPage } from './features/favourites/index.js'
 
 function App() {
   return (
@@ -20,6 +22,7 @@ function App() {
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               <Route path="vendor/:id" element={<VendorPage />} />
+              <Route path="favourites" element={<FavouritesPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
               {/* Everything inside ProtectedRoute needs a signed-in user */}
@@ -27,13 +30,14 @@ function App() {
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
               </Route>
+              <Route path="seed" element={<SeedPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

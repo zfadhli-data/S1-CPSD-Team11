@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import OrderNoteDisplay from '../features/order-notes/OrderNoteDisplay.jsx'
 
 function OrdersPage() {
   const { orders } = useCart()
