@@ -24,3 +24,13 @@ Feature: Favourites (feature-favourites)
 - What was asked for: Step-by-step guidance to set up the feature branch, write Firestore rules for user favourites, build the favourites hook, button, and page in src/features/favourites/, hook them into MenuItemCard.jsx, App.jsx, and Header.jsx, and fix UI issues during local testing.
 - What was kept, changed, or rejected (with reasoning): Kept the modular layout inside src/features/favourites/, added the /favourites route and header link, and changed the favourite button style to btn-outline to match src/index.css.
 - One thing that went wrong (and the fix): FavouritesPage.jsx initially imported Link from react-router-dom instead of react-router, and src/index.css had a syntax error and link styling issue that broke page styles until fixed.
+
+3. 2410829 — LUQMAN AZHAD BIN NAZRULHISAM
+
+Feature: Shop Search - v1.0
+
+- Tool(s) used:** ChatGPT
+
+- What was asked for: Step-by-step guidance and implementation support to develop the Shop Search feature inside `src/features/shop-search/`. This included creating a search interface, implementing search filtering for shop names, locations and menu items, developing recent search history using Firebase Firestore, synchronising user profile information after authentication, and configuring Firestore security rules to protect user data and shop-related search events.
+
+- What was kept, changed, or rejected (with reasoning): Kept the modular feature structure inside `src/features/shop-search/`, including `ShopSearch.jsx`, `useShopSearch.js` and `useSearchHistory.js`. Integrated the feature into `HomePage.jsx` and updated the search history hook to store personal search records under each authenticated user's UID. Added `searchEvents` records containing `shopId`, `query` and `createdAt` so search activity could be associated with the relevant shop. Updated `AuthProvider.jsx` to automatically create or update user profile documents in Firestore. Firestore security rules were also expanded to include user profile access, personal search history, vendor ownership verification and shop search event permissions.
