@@ -1,28 +1,149 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    match /vendors/{vendorId} {
-      allow read: if true;
-      allow write: if request.auth != null;
+    // ==========================================
+    // GENERAL AUTHENTICATION
+    // ==========================================
+
+    function signedIn() {
+      return request.auth != null;
     }
 
+    // ==========================================
+    // SHOP OWNER VERIFICATION
+    // ==========================================
+
+    function shopOwner(shopId) {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/vendors/$(shopId)
+        )
+        && get(
+          /databases/$(database)/documents/vendors/$(shopId)
+        ).data.ownerUid == request.auth.uid;
+    }
+
+    // ==========================================
+    // FAVOURITES - OWNER 2413645
+    // ==========================================
+
+    match /users/{userId}/favourites/{itemId} {
+
+      // Users can only access their own favourites.
+      allow read, write:
+        if signedIn()
+        && request.auth.uid == userId;
+    }
+
+    // ==========================================
+    // SHOP SEARCH - OWNER 2410829
+    // PERSONAL SEARCH HISTORY
+    // ==========================================
+
+    match /users/{userId}/searchHistory/{searchId} {
+
+      // Only the account owner can read or delete history.
+      allow read, delete:
+        if signedIn()
+        && request.auth.uid == userId;
+
+      // Users can create valid search history records.
+      allow create:
+        if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'query',
+          'createdAt'
+        ])
+        && request.resource.data.query is string
+        && request.resource.data.query.size() > 0
+        && request.resource.data.query.size() <= 100
+        && request.resource.data.createdAt is timestamp;
+
+      // Search history cannot be modified.
+      allow update: if false;
+    }
+
+    // ==========================================
+    // VENDOR INFORMATION
+    // ==========================================
+
+    match /vendors/{shopId} {
+
+      // Vendor information is publicly readable.
+      allow read: if true;
+
+      // Vendor documents cannot be modified by clients.
+      allow write: if false;
+
+      // ========================================
+      // VENDOR MENU
+      // ========================================
+
+      match /menu/{menuId} {
+
+        // Everyone can view menus.
+        allow read: if true;
+
+        // Only the shop owner can manage their menu.
+        allow create, update, delete:
+          if shopOwner(shopId);
+      }
+    }
+
+    // ==========================================
+    // SHOP SEARCH EVENTS - OWNER 2410829
+    // ==========================================
+
+    match /searchEvents/{searchId} {
+
+      // Signed-in users can create search events
+      // for existing shops.
+      allow create:
+        if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'shopId',
+          'query',
+          'createdAt'
+        ])
+        && request.resource.data.shopId is string
+        && exists(
+          /databases/$(database)/documents/vendors/$(request.resource.data.shopId)
+        )
+        && request.resource.data.query is string
+        && request.resource.data.query.size() > 0
+        && request.resource.data.query.size() <= 100
+        && request.resource.data.createdAt is timestamp;
+
+      // Only the owner of the related shop
+      // can read or delete its search events.
+      allow read, delete:
+        if shopOwner(resource.data.shopId);
+
+      // Search events cannot be modified.
+      allow update: if false;
+    }
+  // ==========================================
+    // ORDERS & ORDER NOTES - OWNER 2419593
+    // ==========================================
+
     match /orders/{orderId} {
-      allow read, create: if request.auth != null;
-      allow update: if request.auth != null;
+      allow read, create, update: if signedIn();
     }
 
     // 2419593: order-notes, owner read/write, vendor read
     match /orderNotes/{noteId} {
-      allow read: if request.auth != null && (
+      allow read: if signedIn() && (
         resource.data.userId == request.auth.uid ||
         request.auth.token.role == 'vendor'
       );
-      allow create: if request.auth != null &&
+      allow create: if signedIn() &&
         request.resource.data.userId == request.auth.uid &&
         request.resource.data.note is string &&
         request.resource.data.note.size() <= 300;
-      allow update, delete: if request.auth != null &&
+      allow update, delete: if signedIn() &&
         resource.data.userId == request.auth.uid;
     }
   }

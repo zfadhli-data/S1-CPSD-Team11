@@ -5,12 +5,19 @@
   --muted: #616e7c;
   --bg: #f7f8fa;
   --radius: 12px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   color: var(--text);
   background: var(--bg);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -34,6 +41,7 @@ body {
 
 .nav {
   display: flex;
+  align-items: center;
   gap: 1.25rem;
 }
 
@@ -131,6 +139,7 @@ body {
 }
 
 .btn {
+  display: inline-block;
   width: 100%;
   padding: 0.55rem;
   border: 0;
@@ -138,6 +147,8 @@ body {
   background: var(--green);
   color: #fff;
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -327,6 +338,10 @@ a.card:hover {
   color: var(--green);
 }
 
+.container a.btn {
+  color: #fff;
+}
+
 .order-list {
   list-style: none;
   padding: 0;
@@ -360,8 +375,96 @@ a.card:hover {
   font-size: 0.9rem;
 }
 
-.nav {
-  align-items: center;
+/* Shop Search Feature - 2410829 */
+
+.shop-search {
+  width: 100%;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.search-form input:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
+.search-button,
+.search-clear {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.search-button {
+  background: var(--green);
+  color: white;
+}
+
+.search-clear {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.search-history {
+  margin: 1rem 0;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-chip {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.history-chip:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.search-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: white;
+  border-radius: var(--radius);
+}
+
+.search-empty p,
+.search-error {
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .search-form {
+    flex-wrap: wrap;
+  }
+
+  .search-form input {
+    flex-basis: 100%;
+  }
 }
 
 /* Feature: order-notes · 2419593 */

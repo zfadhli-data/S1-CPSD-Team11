@@ -334,5 +334,89 @@
         "available": true
       }
     ]
-  }
+  },
+
+  
+{
+  "id": "2410829-barakah-cafe",
+  "name": "Barakah Cafe",
+  "location": "Mahallah Siddiq, Block B",
+  "openHours": "7:00 am - 10:00 pm",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2410829-m1",
+      "name": "Nasi Lemak Ayam",
+      "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
+      "price": 7.5,
+      "category": "Rice",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2410829-m2",
+      "name": "Mee Goreng",
+      "description": "Fried noodles with vegetables and egg",
+      "price": 5.5,
+      "category": "Noodles",
+      "available": false,
+      "popular": true
+    },
+    {
+      "id": "2410829-m3",
+      "name": "Roti Canai",
+      "description": "Flaky flatbread served with dhal curry",
+      "price": 2.0,
+      "category": "Bread",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2410829-m4",
+      "name": "Nasi Goreng",
+      "description": "Malaysian fried rice",
+      "price": 6.0,
+      "category": "Rice",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2410829-m5",
+      "name": "Chicken Fried Rice",
+      "description": "Fried rice with chicken",
+      "price": 7.0,
+      "category": "Rice",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2410829-m6",
+      "name": "Maggi Goreng",
+      "description": "Stir-fried instant noodles",
+      "price": 5.0,
+      "category": "Noodles",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2410829-m7",
+      "name": "Teh Tarik",
+      "description": "Malaysian pulled milk tea",
+      "price": 2.5,
+      "category": "Drinks",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2410829-m8",
+      "name": "Milo Ais",
+      "description": "Iced chocolate malt drink",
+      "price": 3.0,
+      "category": "Drinks",
+      "available": true,
+      "popular": false
+    }
+  ]
+}
+
 ]
