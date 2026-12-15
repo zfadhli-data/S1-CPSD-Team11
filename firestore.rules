@@ -126,5 +126,24 @@ service cloud.firestore {
       // Search events cannot be modified.
       allow update: if false;
     }
+
+    // Feature: Queue Estimator | Owner: 2413483
+    match /queueStatus/{shopId} {
+
+      // Everyone can read the estimated wait time before ordering.
+      allow read: if true;
+
+      // Only the shop's vendor can create or update their own queue status.
+      allow create, update:
+        if shopOwner(shopId)
+        && request.resource.data.shopId == shopId
+        && request.resource.data.prepMinutes is number
+        && request.resource.data.prepMinutes > 0
+        && request.resource.data.openOrders is number
+        && request.resource.data.openOrders >= 0;
+
+      // Queue status documents cannot be deleted by clients.
+      allow delete: if false;
+    }
   }
 }
