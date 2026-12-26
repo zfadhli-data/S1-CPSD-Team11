@@ -7,6 +7,7 @@ import { CartProvider } from "./context/CartProvider.jsx";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import RoleRoute from "./components/RoleRoute.jsx";
+import ReloadPrompt from "./components/ReloadPrompt.jsx";
 
 import HomePage from "./pages/HomePage.jsx";
 import VendorPage from "./pages/VendorPage.jsx";
@@ -27,80 +28,40 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
+          <ReloadPrompt />
+
           <Routes>
             <Route element={<Layout />}>
-
               {/* Public pages */}
               <Route index element={<HomePage />} />
 
-              <Route
-                path="vendor/:id"
-                element={<VendorPage />}
-              />
+              <Route path="vendor/:id" element={<VendorPage />} />
 
-              <Route
-                path="favourites"
-                element={<FavouritesPage />}
-              />
+              <Route path="favourites" element={<FavouritesPage />} />
 
-              <Route
-                path="login"
-                element={<LoginPage />}
-              />
+              <Route path="login" element={<LoginPage />} />
 
-              <Route
-                path="register"
-                element={<RegisterPage />}
-              />
+              <Route path="register" element={<RegisterPage />} />
 
               {/* Signed-in users */}
               <Route element={<ProtectedRoute />}>
-                <Route
-                  path="cart"
-                  element={<CartPage />}
-                />
-
-                <Route
-                  path="orders"
-                  element={<OrdersPage />}
-                />
+                <Route path="cart" element={<CartPage />} />
+                <Route path="orders" element={<OrdersPage />} />
               </Route>
 
               {/* Vendor only */}
-              <Route
-                element={
-                  <RoleRoute roles={['vendor']} />
-                }
-              >
-                <Route
-                  path="dashboard"
-                  element={<DashboardPage />}
-                />
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
               </Route>
 
               {/* Admin only */}
-              <Route
-                element={
-                  <RoleRoute roles={['admin']} />
-                }
-              >
-                <Route
-                  path="admin"
-                  element={<AdminPage />}
-                />
-
-                <Route
-                  path="seed"
-                  element={<SeedPage />}
-                />
+              <Route element={<RoleRoute roles={['admin']} />}>
+                <Route path="admin" element={<AdminPage />} />
+                <Route path="seed" element={<SeedPage />} />
               </Route>
 
               {/* 404 */}
-              <Route
-                path="*"
-                element={<NotFoundPage />}
-              />
-
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </CartProvider>

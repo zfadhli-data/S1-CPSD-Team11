@@ -1,7 +1,7 @@
-
 import { useVendors } from '../hooks/useVendors.js'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { ShopSearch } from '../features/shop-search/index.js'
+import RecentlyViewed from '../components/RecentlyViewed.jsx'
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
@@ -12,6 +12,7 @@ function HomePage() {
   return (
     <section>
       <ShopSearch vendors={vendors} />
+      <RecentlyViewed />
     </section>
   )
 }

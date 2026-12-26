@@ -27,13 +27,32 @@ Feature: Favourites (feature-favourites)
 
 3. 2410829 — LUQMAN AZHAD BIN NAZRULHISAM
 
-Feature: Shop Search - v1.0
+**Firebase Setup and Configuration**
 
-- Tool(s) used:** ChatGPT
+- **Tool(s) used:** ChatGPT
+- **What was asked for:** Step-by-step guidance to configure Firebase services for the CampusEats group project, including Firebase project selection, Firebase Hosting initialization, deployment configuration, Firestore security rules, and Admin access management.
+- **What was kept, changed, or rejected (with reasoning):** Used the group Firebase project `campuseats-team11` instead of the separate personal project. Configured Firebase Hosting for the Vite application using the `dist` directory and SPA rewrite configuration. Updated Firestore security rules to support Admin permissions for managing vendors and menus while preserving existing user, favourites, search history, and vendor ownership permissions.
+- **One thing the AI got wrong (and the fix):** The initial guidance involved the separate personal Firebase project instead of the group's Firebase project. This was corrected by checking the project's `.env.local` configuration and confirming that `campuseats-team11` was the correct project.
 
-- What was asked for: Step-by-step guidance and implementation support to develop the Shop Search feature inside `src/features/shop-search/`. This included creating a search interface, implementing search filtering for shop names, locations and menu items, developing recent search history using Firebase Firestore, synchronising user profile information after authentication, and configuring Firestore security rules to protect user data and shop-related search events.
+**Feature: Shop Search - v1.0**
 
-- What was kept, changed, or rejected (with reasoning): Kept the modular feature structure inside `src/features/shop-search/`, including `ShopSearch.jsx`, `useShopSearch.js` and `useSearchHistory.js`. Integrated the feature into `HomePage.jsx` and updated the search history hook to store personal search records under each authenticated user's UID. Added `searchEvents` records containing `shopId`, `query` and `createdAt` so search activity could be associated with the relevant shop. Updated `AuthProvider.jsx` to automatically create or update user profile documents in Firestore. Firestore security rules were also expanded to include user profile access, personal search history, vendor ownership verification and shop search event permissions.
+- **Tool(s) used:** ChatGPT
+- **What was asked for:** Step-by-step guidance and implementation support to develop the Shop Search feature inside `src/features/shop-search/`. This included creating a search interface, implementing search filtering for shop names, locations and menu items, developing recent search history using Firebase Firestore, synchronising user profile information after authentication, and configuring Firestore security rules to protect user data and shop-related search events.
+- **What was kept, changed, or rejected (with reasoning):** Kept the modular feature structure inside `src/features/shop-search/`, including `ShopSearch.jsx`, `useShopSearch.js` and `useSearchHistory.js`. Integrated the feature into `HomePage.jsx` and updated the search history hook to store personal search records under each authenticated user's UID. Added `searchEvents` records containing `shopId`, `query` and `createdAt` so search activity could be associated with the relevant shop. Updated `AuthProvider.jsx` to automatically create or update user profile documents in Firestore. Firestore security rules were also expanded to include user profile access, personal search history, vendor ownership verification and shop search event permissions.
+
+**Week 10: Workbox and Caching Strategies**
+
+- **Tool(s) used:** ChatGPT (GPT-6)
+- **What was asked for:** Step-by-step guidance to migrate the existing Week 9 hand-written service worker to `vite-plugin-pwa` and Workbox. This included configuring the PWA manifest, precaching application assets, navigation fallback, navigation denylist for Firebase authentication routes, CacheFirst runtime caching for menu images, and implementing an update prompt using `virtual:pwa-register/react`.
+- **What was kept, changed, or rejected (with reasoning):** Kept the existing CampusEats application structure, React Router routes, authentication providers, cart functionality, PWA icons and My Orders shortcut. Replaced the hand-written service worker and manifest configuration with `vite-plugin-pwa`. Added Workbox precaching and menu image caching with a 60-entry limit and 30-day expiration. Added `ReloadPrompt.jsx` to notify users about offline readiness and available updates.
+- **One thing the AI got wrong (and the fix):** The initial implementation guidance needed to be checked against the actual project files. I inspected the existing manifest, service worker and application structure before making changes, ensuring that existing routes, PWA icons and the My Orders shortcut were preserved. The production build was then tested successfully with Workbox generating the new service worker.
+
+**Personal Feature: Recently Viewed (B5 — 2410829)**
+
+- **Tool(s) used:** ChatGPT (GPT-6)
+- **What was asked for:** Guidance to implement a Recently Viewed feature for CampusEats as required by the Week 10 personal feature mapping. This included storing recently viewed menu items in localStorage, displaying them on the homepage, preserving menu images and providing navigation links back to the vendor menu.
+- **What was kept, changed, or rejected (with reasoning):** Implemented `RecentlyViewed.jsx` and integrated it into `HomePage.jsx`. Updated `VendorPage.jsx` to save menu items when a vendor page is visited. The feature stores up to eight unique menu items and displays up to four items on the homepage. Menu thumbnails use the existing Workbox `menu-images` CacheFirst strategy.
+- **One thing the AI got wrong (and the fix):** The initial localStorage update order allowed older item data to overwrite newer data. This was corrected by changing the update order to prioritise the latest item data.
 
 4. 2413483 - Ahmad Irfan Bin Mohd Hasan Basri
 
