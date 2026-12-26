@@ -1,10 +1,12 @@
 import { NavLink, useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { useInstallPrompt } from '../hooks/useInstallPrompt.js'
 
 function Header() {
   const { count } = useCart()
   const { user, role, logout } = useAuth()
+  const { canInstall, install } = useInstallPrompt()
   const navigate = useNavigate()
 
   async function handleLogout() {
@@ -62,6 +64,16 @@ function Header() {
           <NavLink to="/admin">
             Admin Panel
           </NavLink>
+        )}
+
+        {canInstall && (
+          <button
+            type="button"
+            className="link"
+            onClick={install}
+          >
+            Install app
+          </button>
         )}
 
         {user ? (
