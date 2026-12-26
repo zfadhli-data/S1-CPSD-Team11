@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router";
 
 import { AuthProvider } from "./context/AuthProvider.jsx";
@@ -20,7 +19,6 @@ import { FavouritesPage } from "./features/favourites/index.js";
 
 import DashboardPage from "./pages/DashboardPage.jsx";
 import AdminPage from "./pages/AdminPage.jsx";
-import SeedPage from "./pages/SeedPage.jsx";
 
 function App() {
   return (
@@ -87,11 +85,6 @@ function App() {
                 <Route
                   path="admin"
                   element={<AdminPage />}
-                />
-
-                <Route
-                  path="seed"
-                  element={<SeedPage />}
                 />
               </Route>
 
