@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -10,20 +9,6 @@ service cloud.firestore {
 
     function signedIn() {
       return request.auth != null;
-    }
-
-    // ==========================================
-    // ADMIN VERIFICATION
-    // ==========================================
-
-    function isAdmin() {
-      return signedIn()
-        && exists(
-          /databases/$(database)/documents/users/$(request.auth.uid)
-        )
-        && get(
-          /databases/$(database)/documents/users/$(request.auth.uid)
-        ).data.role == 'admin';
     }
 
     // ==========================================
@@ -100,13 +85,14 @@ service cloud.firestore {
       // ========================================
 
       match /favourites/{itemId} {
+
         allow read, write:
           if signedIn()
           && request.auth.uid == userId;
       }
 
       // ========================================
-      // PERSONAL SEARCH HISTORY
+      // SHOP SEARCH - PERSONAL SEARCH HISTORY
       // ========================================
 
       match /searchHistory/{searchId} {
@@ -140,22 +126,16 @@ service cloud.firestore {
       // Public can read vendor information.
       allow read: if true;
 
-      // Only admin can manage vendor documents.
-      allow create, update, delete:
-        if isAdmin();
-
-      // ========================================
-      // VENDOR MENU
-      // ========================================
+      // Clients cannot modify vendor documents.
+      allow write: if false;
 
       match /menu/{menuId} {
 
-        // Public can read menu information.
         allow read: if true;
 
-        // Shop owners and admins can manage menus.
+        // Only the shop owner can manage menu items.
         allow create, update, delete:
-          if shopOwner(shopId) || isAdmin();
+          if shopOwner(shopId);
       }
     }
 
@@ -188,7 +168,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // QUEUE ESTIMATOR
+    // QUEUE ESTIMATOR - OWNER 2413483
     // ==========================================
 
     match /queueStatus/{shopId} {
