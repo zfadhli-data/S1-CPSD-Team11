@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -27,81 +26,125 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // FAVOURITES - OWNER 2413645
+    // USER PROFILE
     // ==========================================
 
-    match /users/{userId}/favourites/{itemId} {
+    match /users/{userId} {
 
-      // Users can only access their own favourites.
-      allow read, write:
-        if signedIn()
-        && request.auth.uid == userId;
-    }
-
-    // ==========================================
-    // SHOP SEARCH - OWNER 2410829
-    // PERSONAL SEARCH HISTORY
-    // ==========================================
-
-    match /users/{userId}/searchHistory/{searchId} {
-
-      // Only the account owner can read or delete history.
-      allow read, delete:
-        if signedIn()
-        && request.auth.uid == userId;
-
-      // Users can create valid search history records.
+      // New accounts start with role "user".
       allow create:
         if signedIn()
         && request.auth.uid == userId
         && request.resource.data.keys().hasOnly([
-          'query',
-          'createdAt'
+          'email',
+          'displayName',
+          'role',
+          'createdAt',
+          'lastLoginAt'
         ])
-        && request.resource.data.query is string
-        && request.resource.data.query.size() > 0
-        && request.resource.data.query.size() <= 100
-        && request.resource.data.createdAt is timestamp;
+        && request.resource.data.keys().hasAll([
+          'email',
+          'displayName',
+          'role',
+          'createdAt',
+          'lastLoginAt'
+        ])
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.role == 'user'
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.lastLoginAt is timestamp;
 
-      // Search history cannot be modified.
-      allow update: if false;
+      // Users can update their profile,
+      // but cannot change role or createdAt.
+      allow update:
+        if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'email',
+            'displayName',
+            'lastLoginAt'
+          ])
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.lastLoginAt is timestamp;
+
+      // Users can only read their own profile.
+      allow get:
+        if signedIn()
+        && request.auth.uid == userId;
+
+      // Users cannot list or delete profiles.
+      allow list, delete: if false;
+
+      // ========================================
+      // FAVOURITES
+      // ========================================
+
+      match /favourites/{itemId} {
+
+        allow read, write:
+          if signedIn()
+          && request.auth.uid == userId;
+      }
+
+      // ========================================
+      // SHOP SEARCH - PERSONAL SEARCH HISTORY
+      // ========================================
+
+      match /searchHistory/{searchId} {
+
+        allow read, delete:
+          if signedIn()
+          && request.auth.uid == userId;
+
+        allow create:
+          if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly([
+            'query',
+            'createdAt'
+          ])
+          && request.resource.data.query is string
+          && request.resource.data.query.size() > 0
+          && request.resource.data.query.size() <= 100
+          && request.resource.data.createdAt is timestamp;
+
+        allow update: if false;
+      }
     }
 
     // ==========================================
-    // VENDOR INFORMATION
+    // VENDORS
     // ==========================================
 
     match /vendors/{shopId} {
 
-      // Vendor information is publicly readable.
+      // Public can read vendor information.
       allow read: if true;
 
-      // Vendor documents cannot be modified by clients.
+      // Clients cannot modify vendor documents.
       allow write: if false;
-
-      // ========================================
-      // VENDOR MENU
-      // ========================================
 
       match /menu/{menuId} {
 
-        // Everyone can view menus.
         allow read: if true;
 
-        // Only the shop owner can manage their menu.
+        // Only the shop owner can manage menu items.
         allow create, update, delete:
           if shopOwner(shopId);
       }
     }
 
     // ==========================================
-    // SHOP SEARCH EVENTS - OWNER 2410829
+    // SHOP SEARCH EVENTS
     // ==========================================
 
     match /searchEvents/{searchId} {
 
-      // Signed-in users can create search events
-      // for existing shops.
       allow create:
         if signedIn()
         && request.resource.data.keys().hasOnly([
@@ -118,22 +161,20 @@ service cloud.firestore {
         && request.resource.data.query.size() <= 100
         && request.resource.data.createdAt is timestamp;
 
-      // Only the owner of the related shop
-      // can read or delete its search events.
       allow read, delete:
         if shopOwner(resource.data.shopId);
 
-      // Search events cannot be modified.
       allow update: if false;
     }
 
-    // Feature: Queue Estimator | Owner: 2413483
+    // ==========================================
+    // QUEUE ESTIMATOR - OWNER 2413483
+    // ==========================================
+
     match /queueStatus/{shopId} {
 
-      // Everyone can read the estimated wait time before ordering.
       allow read: if true;
 
-      // Only the shop's vendor can create or update their own queue status.
       allow create, update:
         if shopOwner(shopId)
         && request.resource.data.shopId == shopId
@@ -142,7 +183,6 @@ service cloud.firestore {
         && request.resource.data.openOrders is number
         && request.resource.data.openOrders >= 0;
 
-      // Queue status documents cannot be deleted by clients.
       allow delete: if false;
     }
   }
