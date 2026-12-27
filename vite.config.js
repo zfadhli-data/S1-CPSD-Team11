@@ -34,6 +34,12 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/__\//],
         runtimeCaching: [
+          // Feature: Order Notes - owner 2419593
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/order-notes.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'order-notes-data' },
+          },
           // Feature: Favourites - owner 2413645
           // Feature: Queue Estimator - owner 2413483
           // Feature: Category Filter - owner 2412181
