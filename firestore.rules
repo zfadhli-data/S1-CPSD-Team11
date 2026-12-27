@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -100,6 +99,7 @@ service cloud.firestore {
       // ========================================
 
       match /favourites/{itemId} {
+
         allow read, write:
           if signedIn()
           && request.auth.uid == userId;
@@ -140,9 +140,25 @@ service cloud.firestore {
       // Public can read vendor information.
       allow read: if true;
 
-      // Only admin can manage vendor documents.
-      allow create, update, delete:
+      // Only admin can create or delete shops.
+      allow create, delete:
         if isAdmin();
+
+      // Admin can update any shop.
+      // Vendor can update their own shop information only.
+      allow update:
+        if isAdmin()
+        || (
+          shopOwner(shopId)
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              'name',
+              'location',
+              'openHours',
+              'isOpen'
+            ])
+        );
 
       // ========================================
       // VENDOR MENU
@@ -150,10 +166,10 @@ service cloud.firestore {
 
       match /menu/{menuId} {
 
-        // Public can read menu information.
+        // Everyone can view menus.
         allow read: if true;
 
-        // Shop owners and admins can manage menus.
+        // Only shop owner or admin can manage menu items.
         allow create, update, delete:
           if shopOwner(shopId) || isAdmin();
       }

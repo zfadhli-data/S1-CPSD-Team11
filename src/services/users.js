@@ -1,41 +1,36 @@
 import {
+    collection,
     doc,
-    getDoc,
-    setDoc,
-    updateDoc,
     onSnapshot,
-    serverTimestamp,
+    updateDoc,
 } from 'firebase/firestore'
 
 import { db } from '../firebase.js'
 
-// Create user profile with default student role
-export async function ensureUserProfile(user, name) {
-    const ref = doc(db, 'users', user.uid)
-    const snap = await getDoc(ref)
+// Get all registered users (admin only)
+export function subscribeToUsers(onData, onError) {
+    return onSnapshot(
+        collection(db, 'users'),
+        (snapshot) => {
+            const users = snapshot.docs.map((d) => ({
+                id: d.id,
+                ...d.data(),
+            }))
 
-    if (!snap.exists()) {
-        await setDoc(ref, {
-            name: name ?? user.displayName ?? '',
-            email: user.email,
-            role: 'student',
-            createdAt: serverTimestamp(),
-        })
-    } else if (name && !snap.data().name) {
-        await updateDoc(ref, { name })
-    }
+            onData(users)
+        },
+        onError
+    )
 }
 
-// Listen to user profile changes
-export function subscribeToProfile(uid, onData, onError) {
-    return onSnapshot(
+// Admin updates a user's role
+export function updateUserRole(uid, role) {
+    if (!['user', 'vendor'].includes(role)) {
+        throw new Error('Invalid role')
+    }
+
+    return updateDoc(
         doc(db, 'users', uid),
-        (snap) =>
-            onData(
-                snap.exists()
-                    ? snap.data()
-                    : null
-            ),
-        onError
+        { role }
     )
 }

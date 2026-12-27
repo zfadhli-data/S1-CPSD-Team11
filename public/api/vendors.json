@@ -1,104 +1,5 @@
 [
   {
-    "id": "kafe-ali",
-    "name": "Kafe Mahallah Ali",
-    "location": "Mahallah Ali, Block C",
-    "openHours": "7:00 am - 10:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "ali-1",
-        "name": "Nasi Lemak Ayam",
-        "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
-        "price": 7.5,
-        "category": "Rice",
-        "available": true
-      },
-      {
-        "id": "ali-2",
-        "name": "Mee Goreng Mamak",
-        "description": "Stir-fried yellow noodles with tofu and egg",
-        "price": 6,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "ali-3",
-        "name": "Teh Tarik",
-        "description": "Pulled milk tea, hot or iced",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": false
-      }
-    ]
-  },
-  {
-    "id": "kafe-aminah",
-    "name": "Kafe Mahallah Aminah",
-    "location": "Mahallah Aminah, Ground Floor",
-    "openHours": "8:00 am - 9:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "ami-1",
-        "name": "Nasi Ayam Penyet",
-        "description": "Smashed fried chicken with sambal and rice",
-        "price": 9,
-        "category": "Rice",
-        "available": true
-      },
-      {
-        "id": "ami-2",
-        "name": "Laksa Johor",
-        "description": "Spaghetti in spicy fish gravy with herbs",
-        "price": 8,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "ami-3",
-        "name": "Air Bandung",
-        "description": "Rose syrup with milk",
-        "price": 3,
-        "category": "Drinks",
-        "available": true
-      }
-    ]
-  },
-  {
-    "id": "kafe-faruq",
-    "name": "Kafe Mahallah Faruq",
-    "location": "Mahallah Faruq, Block B",
-    "openHours": "6:00 pm - 1:00 am",
-    "isOpen": false,
-    "menu": [
-      {
-        "id": "far-1",
-        "name": "Roti Canai",
-        "description": "Flaky flatbread with dhal",
-        "price": 1.5,
-        "category": "Bread",
-        "available": true
-      },
-      {
-        "id": "far-2",
-        "name": "Maggi Goreng",
-        "description": "Fried instant noodles with egg and vegetables",
-        "price": 5.5,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "far-3",
-        "name": "Milo Ais",
-        "description": "Iced chocolate malt drink",
-        "price": 3.5,
-        "category": "Drinks",
-        "available": true
-      }
-    ]
-  },
-  {
     "id": "2413645-pinggan-panas",
     "name": "Pinggan Panas",
     "location": "KICT, IIUM Gombak",
@@ -111,7 +12,9 @@
         "description": "Fragrant village fried rice served hot",
         "price": 6.5,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/pinggan-panas/*.jpg"
       },
       {
         "id": "2413645-2",
@@ -119,7 +22,9 @@
         "description": "Pulled milk tea over ice",
         "price": 2.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/pinggan-panas/*.jpg"
       }
     ]
   },
@@ -136,7 +41,9 @@
         "description": "Middle Eastern spiced grilled meat wrapped in warm pita bread with garlic sauce",
         "price": 8.5,
         "category": "Wraps",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/zubair/syawarma.jpeg"
       },
       {
         "id": "2419593-z2",
@@ -144,7 +51,9 @@
         "description": "Crispy grilled chicken strips with fresh lettuce, tomatoes and creamy mayo in tortilla",
         "price": 7.5,
         "category": "Wraps",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/zubair/chicken-wrap.jpeg"
       },
       {
         "id": "2419593-z3",
@@ -152,40 +61,9 @@
         "description": "Fragrant steamed chicken rice served with roasted chicken, soup and chili sauce",
         "price": 7.0,
         "category": "Rice",
-        "available": true
-      }
-    ]
-  },
-  {
-    "id": "2419593-kafe-safiyyah",
-    "name": "Kafe Mahallah Safiyyah",
-    "location": "Mahallah Safiyyah, Ground Floor",
-    "openHours": "6:00 pm - 1:00 am",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "2419593-s1",
-        "name": "Mee Tarik",
-        "description": "Hand-pulled noodles in rich beef broth with sliced beef and chili oil",
-        "price": 8.5,
-        "category": "Noodles",
-        "available": true
-      },
-      {
-        "id": "2419593-s2",
-        "name": "Pasta Carbonara",
-        "description": "Creamy mushroom and chicken ham spaghetti topped with parmesan cheese",
-        "price": 8.5,
-        "category": "Pasta",
-        "available": true
-      },
-      {
-        "id": "2419593-s3",
-        "name": "Pizza",
-        "description": "Freshly baked personal pizza topped with melted mozzarella, chicken pepperoni and herbs",
-        "price": 11.0,
-        "category": "Western",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/zubair/nasi-ayam.jpeg"
       }
     ]
   },
@@ -200,9 +78,11 @@
         "id": "2413483-m1",
         "name": "Nasi Ayam Penyet",
         "description": "Smashed fried chicken with sambal and rice",
-        "price": 9,
+        "price": 9.0,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m2",
@@ -210,39 +90,49 @@
         "description": "Kampung-style fried rice with anchovies",
         "price": 6.5,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m3",
         "name": "Nasi Lemak Telur",
         "description": "Coconut rice with fried egg and sambal",
-        "price": 5,
+        "price": 5.0,
         "category": "Rice",
-        "available": false
+        "available": false,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m4",
         "name": "Laksa Johor",
         "description": "Spaghetti in spicy fish gravy with herbs",
-        "price": 8,
+        "price": 8.0,
         "category": "Noodles",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m5",
         "name": "Mee Goreng Mamak",
         "description": "Yellow noodles fried with tofu and egg",
-        "price": 6,
+        "price": 6.0,
         "category": "Noodles",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m6",
         "name": "Air Bandung",
         "description": "Rose syrup with milk",
-        "price": 3,
+        "price": 3.0,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m7",
@@ -250,7 +140,9 @@
         "description": "Pulled milk tea",
         "price": 2.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       },
       {
         "id": "2413483-m8",
@@ -258,99 +150,99 @@
         "description": "Iced chocolate malt drink",
         "price": 3.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "popular": false,
+        "image": "/images/hasanbasri/*.jpg"
       }
     ]
   },
-
   {
-  "id": "2410829-barakah-cafe",
-  "name": "Barakah Cafe",
-  "location": "Mahallah Siddiq, Block B",
-  "openHours": "7:00 am - 10:00 pm",
-  "isOpen": true,
-  "menu": [
-    {
-      "id": "2410829-m1",
-      "name": "Nasi Lemak Ayam",
-      "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
-      "price": 7.5,
-      "category": "Rice",
-      "available": true,
-      "popular": true,
-      "image": "/images/barakah/nasi-lemak-ayam.jpg"
-    },
-    {
-      "id": "2410829-m2",
-      "name": "Mee Goreng",
-      "description": "Fried noodles with vegetables and egg",
-      "price": 5.5,
-      "category": "Noodles",
-      "available": false,
-      "popular": true,
-      "image": "/images/barakah/mee-goreng.jpg"
-    },
-    {
-      "id": "2410829-m3",
-      "name": "Roti Canai",
-      "description": "Flaky flatbread served with dhal curry",
-      "price": 2.0,
-      "category": "Bread",
-      "available": true,
-      "popular": false,
-      "image": "/images/barakah/roti-canai.jpg"
-    },
-    {
-      "id": "2410829-m4",
-      "name": "Nasi Goreng",
-      "description": "Malaysian fried rice",
-      "price": 6.0,
-      "category": "Rice",
-      "available": true,
-      "popular": true,
-      "image": "/images/barakah/nasi-goreng.jpg"
-    },
-    {
-      "id": "2410829-m5",
-      "name": "Chicken Fried Rice",
-      "description": "Fried rice with chicken",
-      "price": 7.0,
-      "category": "Rice",
-      "available": true,
-      "popular": false,
-      "image": "/images/barakah/chicken-fried-rice.jpg"
-    },
-    {
-      "id": "2410829-m6",
-      "name": "Maggi Goreng",
-      "description": "Stir-fried instant noodles",
-      "price": 5.0,
-      "category": "Noodles",
-      "available": true,
-      "popular": false,
-      "image": "/images/barakah/maggi-goreng.jpg"
-    },
-    {
-      "id": "2410829-m7",
-      "name": "Teh Tarik",
-      "description": "Malaysian pulled milk tea",
-      "price": 2.5,
-      "category": "Drinks",
-      "available": true,
-      "popular": true,
-      "image": "/images/barakah/teh-tarik.jpg"
-    },
-    {
-      "id": "2410829-m8",
-      "name": "Milo Ais",
-      "description": "Iced chocolate malt drink",
-      "price": 3.0,
-      "category": "Drinks",
-      "available": true,
-      "popular": false,
-      "image": "/images/barakah/milo-ais.jpg"
-    }
-  ]
-}
-
+    "id": "2410829-barakah-cafe",
+    "name": "Barakah Cafe",
+    "location": "Mahallah Siddiq, Block B",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2410829-m1",
+        "name": "Nasi Lemak Ayam",
+        "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "image": "/images/barakah/nasi-lemak-ayam.jpg"
+      },
+      {
+        "id": "2410829-m2",
+        "name": "Mee Goreng",
+        "description": "Fried noodles with vegetables and egg",
+        "price": 5.5,
+        "category": "Noodles",
+        "available": false,
+        "popular": true,
+        "image": "/images/barakah/mee-goreng.jpg"
+      },
+      {
+        "id": "2410829-m3",
+        "name": "Roti Canai",
+        "description": "Flaky flatbread served with dhal curry",
+        "price": 2.0,
+        "category": "Bread",
+        "available": true,
+        "popular": false,
+        "image": "/images/barakah/roti-canai.jpg"
+      },
+      {
+        "id": "2410829-m4",
+        "name": "Nasi Goreng",
+        "description": "Malaysian fried rice",
+        "price": 6.0,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "image": "/images/barakah/nasi-goreng.jpg"
+      },
+      {
+        "id": "2410829-m5",
+        "name": "Chicken Fried Rice",
+        "description": "Fried rice with chicken",
+        "price": 7.0,
+        "category": "Rice",
+        "available": true,
+        "popular": false,
+        "image": "/images/barakah/chicken-fried-rice.jpg"
+      },
+      {
+        "id": "2410829-m6",
+        "name": "Maggi Goreng",
+        "description": "Stir-fried instant noodles",
+        "price": 5.0,
+        "category": "Noodles",
+        "available": true,
+        "popular": false,
+        "image": "/images/barakah/maggi-goreng.jpg"
+      },
+      {
+        "id": "2410829-m7",
+        "name": "Teh Tarik",
+        "description": "Malaysian pulled milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true,
+        "popular": true,
+        "image": "/images/barakah/teh-tarik.jpg"
+      },
+      {
+        "id": "2410829-m8",
+        "name": "Milo Ais",
+        "description": "Iced chocolate malt drink",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true,
+        "popular": false,
+        "image": "/images/barakah/milo-ais.jpg"
+      }
+    ]
+  }
 ]
