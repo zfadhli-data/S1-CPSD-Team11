@@ -7,7 +7,7 @@ Live: https://campuseats-team11.web.app
 
 | Matric | Name | Role | Shop | Feature | Branch | Folder |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair & Kafe Mahallah Safiyyah | — | `shop-2419593` | — |
+| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair | order-notes | `shop-2419593` | ``src/features/order-notes |
 | 2413645 | Syaqeeb | Member | Pinggan Panas | Favourites | `feature-favourites` | `src/features/favourites` |
 | 2413483 | Ahmad Irfan Bin Mohd Hasan Basri | Member | Kafe Hasan Basri | Queue Estimator | `feature-queueEstimator` | `src/features/queue-estimator` |
 | 2412181 | HADDIF ASJAD BIN AHMAD HADISHAM | Member | Haddif Western Chef | Category Filter | `feature-category-filter` | `src/features/category-filter` |
@@ -63,3 +63,16 @@ The Recently Viewed feature allows users to revisit menu items from previously v
 - Menu thumbnails use the Workbox `menu-images` CacheFirst runtime cache.
 
 The feature retains recently viewed items in the same browser. Vendor data still requires a network connection.
+
+
+
+## Offline behaviour (v1.1)
+
+| What | Handled by | Strategy / behaviour | Owner |
+| ---  | ---        | ---                  | ---   |
+| App shell (HTML, JS, CSS, icons) | Precache         | Precache     | Setup lead (2419593) |
+| Page URLs (/shop/:id, /orders)   | navigateFallback | index.html   | Setup lead (2419593) |
+| /__/auth/ (Google sign-in)       | Denylist         | Network only | Setup lead (2419593) |
+| Menu photos                      | menu-images      | CacheFirst   | Setup lead (2419593) |
+| Firestore data                   | Firestore cache  | Cached reads, queued writes | Setup lead (2419593) |
+<!-- Each member adds 2 rows: their route, and their screen. -->

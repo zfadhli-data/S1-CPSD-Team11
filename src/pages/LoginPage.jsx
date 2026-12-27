@@ -4,10 +4,12 @@ import { doc, getDoc } from 'firebase/firestore'
 
 import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 import { authErrorMessage } from '../authErrors.js'
 
 function LoginPage() {
     const { login, loginWithGoogle } = useAuth()
+    const online = useOnlineStatus()
     const navigate = useNavigate()
     const location = useLocation()
 
@@ -97,10 +99,16 @@ function LoginPage() {
                     </p>
                 )}
 
+                {!online && (
+                    <p className="field-error" role="status">
+                        You need a connection to log in.
+                    </p>
+                )}
+
                 <button
                     type="submit"
                     className="btn"
-                    disabled={busy}
+                    disabled={busy || !online}
                 >
                     {busy ? 'Logging in…' : 'Log in'}
                 </button>
@@ -109,7 +117,7 @@ function LoginPage() {
                     type="button"
                     className="btn btn-outline"
                     onClick={handleGoogle}
-                    disabled={busy}
+                    disabled={busy || !online}
                 >
                     Continue with Google
                 </button>
