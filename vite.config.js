@@ -1,36 +1,26 @@
-
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Group project v1.1 - Setup lead 2419593
 export default defineConfig({
   plugins: [
     react(),
-
     VitePWA({
-      registerType: 'prompt',
-
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: 'CampusEats: Mahallah Food Pre-order',
+        name: 'CampusEats - team11',
         short_name: 'CampusEats',
-        description: 'Pre-order food from IIUM mahallah cafeterias.',
+        description: 'Campus order and delivery apps.',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         theme_color: '#00685e',
         background_color: '#f7f8fa',
-
         icons: [
-          {
-            src: '/icons/pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: '/icons/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
+          { src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
           {
             src: '/icons/maskable-512x512.png',
             sizes: '512x512',
@@ -38,42 +28,24 @@ export default defineConfig({
             purpose: 'maskable',
           },
         ],
-
-        shortcuts: [
-          {
-            name: 'My Orders',
-            short_name: 'Orders',
-            url: '/orders',
-            icons: [
-              {
-                src: '/icons/pwa-192x192.png',
-                sizes: '192x192',
-                type: 'image/png',
-              },
-            ],
-          },
-        ],
       },
-
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/__\//],
-
         runtimeCaching: [
+          // Feature: Favourites - owner 2413645
+          // Feature: Queue Estimator - owner 2413483
+          // Feature: Category Filter - owner 2412181
+          // Feature: Shop Search - owner 2410829
+          // App: menu photos (links to other sites) - Setup lead 2419593
           {
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
             options: {
               cacheName: 'menu-images',
-              expiration: {
-                maxEntries: 60,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],

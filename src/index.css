@@ -592,3 +592,12 @@ a.card:hover {
 .menu-card-content .tag {
   margin: 0 0 0.35rem;
 }
+
+.offline-banner {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fff7e0;
+  color: #5c4300;
+  border-bottom: 1px solid #e0a800;
+  font-size: 0.9rem;
+}
