@@ -75,4 +75,5 @@ The feature retains recently viewed items in the same browser. Vendor data still
 | /__/auth/ (Google sign-in)       | Denylist         | Network only | Setup lead (2419593) |
 | Menu photos                      | menu-images      | CacheFirst   | Setup lead (2419593) |
 | Firestore data                   | Firestore cache  | Cached reads, queued writes | Setup lead (2419593) |
-<!-- Each member adds 2 rows: their route, and their screen. -->
+| Order notes presets | order-notes-data | StaleWhileRevalidate | 2419593 |
+| Order notes screen | Firestore cache | Saved inside queued order ("Waiting to send") | 2419593 |

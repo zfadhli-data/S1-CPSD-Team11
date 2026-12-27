@@ -1,7 +1,24 @@
 // Feature: order-notes · 2419593
-const QUICK_OPTIONS = ['No bag', 'No cutlery']
+import { useEffect, useState } from 'react'
+
+const FALLBACK_OPTIONS = ['No bag', 'No cutlery']
 
 function OrderNoteInput({ note = '', onChange }) {
+    const [options, setOptions] = useState(FALLBACK_OPTIONS)
+
+    useEffect(() => {
+        fetch('/data/order-notes.json')
+            .then((res) => res.json())
+            .then((data) => {
+                if (Array.isArray(data.presets) && data.presets.length > 0) {
+                    setOptions(data.presets)
+                }
+            })
+            .catch(() => {
+                setOptions(FALLBACK_OPTIONS)
+            })
+    }, [])
+
     function toggleOption(option) {
         const parts = note
             .split(',')
@@ -18,7 +35,7 @@ function OrderNoteInput({ note = '', onChange }) {
     return (
         <div className="item-note-wrapper">
             <div className="item-note-choices">
-                {QUICK_OPTIONS.map((option) => {
+                {options.map((option) => {
                     const isSelected = note.includes(option)
                     return (
                         <button
