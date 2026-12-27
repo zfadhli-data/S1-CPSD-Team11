@@ -5,7 +5,9 @@ import { Loading } from './Status.jsx'
 function RoleRoute({ roles }) {
     const { user, role, loading } = useAuth()
 
-    if (loading) return <Loading />
+    if (loading) {
+        return <Loading />
+    }
 
     if (!user) {
         return <Navigate to="/login" replace />
@@ -13,9 +15,13 @@ function RoleRoute({ roles }) {
 
     if (!roles.includes(role)) {
         return (
-            <p className="muted">
-                This page is for {roles.join(' or ')} accounts.
-            </p>
+            <section className="card">
+                <h2>Access Denied</h2>
+                <p>
+                    This page is only for
+                    {` ${roles.join(' or ')} `}accounts.
+                </p>
+            </section>
         )
     }
 

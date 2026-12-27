@@ -1,23 +1,34 @@
 import { useAuth } from '../hooks/useAuth.js'
+import { useSubscription } from '../hooks/useSubscription.js'
+import { subscribeToMyShop } from '../services/vendors.js'
+
+import ShopManager from '../components/ShopManager.jsx'
+import MenuManager from '../components/MenuManager.jsx'
+import { Loading } from '../components/Status.jsx'
 
 function DashboardPage() {
     const { user } = useAuth()
 
+    const { data: shop, loading } = useSubscription(
+        subscribeToMyShop,
+        [user?.uid],
+        null
+    )
+
+    if (loading) return <Loading />
+
+    if (!shop) {
+        return <p className="muted">No shop assigned to your account.</p>
+    }
+
     return (
         <section>
             <h2 className="section-title">
-                Vendor Dashboard
+                {shop.name} Dashboard
             </h2>
 
-            <div className="card">
-                <p>
-                    Welcome, {user?.displayName || user?.email}
-                </p>
-
-                <p className="muted">
-                    Manage your shop and menu here.
-                </p>
-            </div>
+            <ShopManager shop={shop} />
+            <MenuManager shopId={shop.id} />
         </section>
     )
 }
