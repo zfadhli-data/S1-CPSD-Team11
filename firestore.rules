@@ -39,6 +39,12 @@ service cloud.firestore {
         ).data.ownerUid == request.auth.uid;
     }
 
+    function vendorOwnerUid(shopId) {
+      return get(
+        /databases/$(database)/documents/vendors/$(shopId)
+      ).data.ownerUid;
+    }
+
     // ==========================================
     // USER PROFILE
     // ==========================================
@@ -173,6 +179,43 @@ service cloud.firestore {
         allow create, update, delete:
           if shopOwner(shopId) || isAdmin();
       }
+    }
+
+    // ==========================================
+    // ORDERS
+    // ==========================================
+
+    match /orders/{orderId} {
+
+      // Student, vendor owner and admin can read orders.
+      allow read:
+        if signedIn()
+        && (
+          resource.data.studentUid == request.auth.uid
+          || resource.data.vendorOwnerUid == request.auth.uid
+          || isAdmin()
+        );
+
+      // Students can create their own orders.
+      allow create:
+        if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.status == 'Received'
+        && request.resource.data.vendorOwnerUid ==
+          get(
+              /databases/$(database)/documents/vendors/$(request.resource.data.vendorId)
+             ).data.ownerUid;
+
+      // Only the vendor owner can update order status.
+      allow update:
+        if signedIn()
+        && resource.data.vendorOwnerUid == request.auth.uid
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['status']);
+
+      // Orders cannot be deleted from the client.
+      allow delete: if false;
     }
 
     // ==========================================
