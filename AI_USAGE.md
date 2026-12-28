@@ -62,3 +62,20 @@ Feature: Queue Estimator
 - What was asked for: Step by step guidance on structuring the Firestore `onSnapshot` hook and component inside `src/features/queue-estimator/`, configuring the `queueStatus` security rules, and debugging minor issues during local testing.
 - What was kept, changed, or rejected (with reasoning): Kept the modular layout inside `src/features/queue-estimator/`, the wait-time formula and styling the card.
 - - One thing that went wrong (and the fix): Shops without an `openOrders` field displayed `NaN` in the wait estimate, and saving queue updates failed when `updatedBy` was undefined. I fixed both by adding numeric fallback checks and defaulting `updatedBy` to `null`.
+
+
+5. Che Zulfadhli bin Che Ruslan
+
+Tool(s) used: Gemini
+
+What was asked for: Help to debug why orders were not going into Firestore properly, trace the data flow from VendorPage.jsx to CartPage.jsx and src/services/orders.js, check firestore.rules for the required order fields, fix the "No items on this menu yet" error on the vendor page, and fix the Could not place order: clearCart is not a function error after checkout — all without breaking other teammates' features. Also asked for help to draft B1-level English sections and Figure 2b for the individual report.
+
+What was kept, changed, or rejected:
+-Kept orders.js as it already used Firestore writeBatch with all exact fields required by firestore.rules (studentUid, vendorId, vendorOwnerUid, and status: 'Received').
+
+-Updated VendorPage.jsx to listen to the vendors/{id}/menu subcollection using onSnapshot and wait for both ownerLoading and menuLoading before displaying <MenuList/>. Kept teammates' features (CategoryFilter, QueueEstimator, and RecentlyViewed) unchanged.
+
+-Updated CartPage.jsx to safely check typeof clearCart === 'function' and fall back to calling removeFromCart(line.item.id) for each item, so useCart.js / CartContext.jsx did not need to be modified.
+
+One thing the AI got wrong (and the fix): 
+-At first, the AI assumed the project was still saving orders to localStorage and suggested replacing checkout with addDoc, and later guessed that only ownerLoading caused the missing vendorOwnerUid. After checking the actual code (orders.js and useVendors.js), we saw that orders.js already wrote to Firestore and that the real reason the menu was empty was that useVendors.js only loaded the vendors collection, not the vendors/{id}/menu subcollection. This was fixed by adding a separate onSnapshot listener for vendors/{id}/menu inside VendorPage.jsx.
