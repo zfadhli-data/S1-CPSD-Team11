@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 
 import {
@@ -151,8 +152,9 @@ function MenuManager({ shopId }) {
                         {menu.map((item) => (
                             <li
                                 key={item.id}
-                                className="cart-line"
+                                className="cart-line admin-menu-item"
                             >
+                                {/* Menu information */}
                                 <div className="menu-item-info">
                                     <p className="cart-name">
                                         {item.name}
@@ -162,8 +164,15 @@ function MenuManager({ shopId }) {
                                         RM {Number(item.price).toFixed(2)}
                                         {item.category && ` · ${item.category}`}
                                     </p>
+
+                                    {item.description && (
+                                        <p className="muted">
+                                            {item.description}
+                                        </p>
+                                    )}
                                 </div>
 
+                                {/* Availability and actions */}
                                 <div className="menu-item-actions">
                                     <label className="menu-available">
                                         <input
@@ -176,21 +185,23 @@ function MenuManager({ shopId }) {
                                         Available
                                     </label>
 
-                                    <button
-                                        type="button"
-                                        className="btn btn-small"
-                                        onClick={() => handleEdit(item)}
-                                    >
-                                        Edit
-                                    </button>
+                                    <div className="menu-action-buttons">
+                                        <button
+                                            type="button"
+                                            className="btn btn-small"
+                                            onClick={() => handleEdit(item)}
+                                        >
+                                            Edit
+                                        </button>
 
-                                    <button
-                                        type="button"
-                                        className="link danger"
-                                        onClick={() => handleDelete(item)}
-                                    >
-                                        Delete
-                                    </button>
+                                        <button
+                                            type="button"
+                                            className="btn btn-small btn-danger"
+                                            onClick={() => handleDelete(item)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
                                 </div>
                             </li>
                         ))}
