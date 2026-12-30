@@ -1,7 +1,11 @@
+
 import { useState } from 'react'
 import { updateShop } from '../services/vendors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function ShopManager({ shop }) {
+    const online = useOnlineStatus()
+
     const [values, setValues] = useState({
         name: shop.name || '',
         location: shop.location || '',
@@ -24,6 +28,11 @@ function ShopManager({ shop }) {
     async function handleSubmit(e) {
         e.preventDefault()
         setMessage('')
+
+        if (!online) {
+            setMessage('You are offline. Please reconnect to update shop information.')
+            return
+        }
 
         if (
             !values.name.trim() ||
@@ -94,6 +103,12 @@ function ShopManager({ shop }) {
                 Open Now
             </label>
 
+            {!online && (
+                <p role="status" className="muted">
+                    You are offline. Reconnect to save shop changes.
+                </p>
+            )}
+
             {message && (
                 <p role="status" className="muted">
                     {message}
@@ -103,7 +118,7 @@ function ShopManager({ shop }) {
             <button
                 type="submit"
                 className="btn"
-                disabled={busy}
+                disabled={busy || !online}
             >
                 {busy ? 'Saving...' : 'Save Changes'}
             </button>
