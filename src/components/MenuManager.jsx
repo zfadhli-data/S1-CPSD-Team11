@@ -8,6 +8,8 @@ import {
     deleteMenuItem,
 } from '../services/menu.js'
 
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
+
 const EMPTY = {
     name: '',
     description: '',
@@ -17,6 +19,8 @@ const EMPTY = {
 }
 
 function MenuManager({ shopId }) {
+    const online = useOnlineStatus()
+
     const [menu, setMenu] = useState([])
     const [values, setValues] = useState(EMPTY)
     const [editingId, setEditingId] = useState(null)
@@ -63,6 +67,11 @@ function MenuManager({ shopId }) {
         e.preventDefault()
         setMessage('')
 
+        if (!online) {
+            setMessage('You are offline. Reconnect to save menu changes.')
+            return
+        }
+
         const price = Number(values.price)
 
         if (
@@ -102,20 +111,34 @@ function MenuManager({ shopId }) {
     }
 
     async function handleDelete(item) {
+        if (!online) {
+            setMessage('You are offline. Reconnect to delete menu items.')
+            return
+        }
+
         if (!window.confirm(`Delete ${item.name}?`)) return
 
         setMessage('')
+        setBusy(true)
 
         try {
             await deleteMenuItem(shopId, item.id)
             setMessage(`${item.name} deleted successfully.`)
         } catch (err) {
             setMessage(err.message)
+        } finally {
+            setBusy(false)
         }
     }
 
     async function handleAvailability(item) {
+        if (!online) {
+            setMessage('You are offline. Reconnect to update availability.')
+            return
+        }
+
         setMessage('')
+        setBusy(true)
 
         try {
             await updateMenuItem(shopId, item.id, {
@@ -123,12 +146,20 @@ function MenuManager({ shopId }) {
             })
         } catch (err) {
             setMessage(err.message)
+        } finally {
+            setBusy(false)
         }
     }
 
     return (
         <section className="menu-manager">
             <h2 className="section-title">Manage Menu</h2>
+
+            {!online && (
+                <p className="muted" role="status">
+                    You are offline. Menu changes are unavailable until you reconnect.
+                </p>
+            )}
 
             {message && (
                 <p className="muted" role="status">
@@ -154,7 +185,6 @@ function MenuManager({ shopId }) {
                                 key={item.id}
                                 className="cart-line admin-menu-item"
                             >
-                                {/* Menu information */}
                                 <div className="menu-item-info">
                                     <p className="cart-name">
                                         {item.name}
@@ -172,12 +202,12 @@ function MenuManager({ shopId }) {
                                     )}
                                 </div>
 
-                                {/* Availability and actions */}
                                 <div className="menu-item-actions">
                                     <label className="menu-available">
                                         <input
                                             type="checkbox"
                                             checked={item.available === true}
+                                            disabled={!online || busy}
                                             onChange={() =>
                                                 handleAvailability(item)
                                             }
@@ -197,6 +227,7 @@ function MenuManager({ shopId }) {
                                         <button
                                             type="button"
                                             className="btn btn-small btn-danger"
+                                            disabled={!online || busy}
                                             onClick={() => handleDelete(item)}
                                         >
                                             Delete
@@ -217,9 +248,7 @@ function MenuManager({ shopId }) {
                         {editingId ? 'Edit Menu Item' : 'Add Menu Item'}
                     </h3>
 
-                    <label htmlFor="itemName">
-                        Item Name
-                    </label>
+                    <label htmlFor="itemName">Item Name</label>
                     <input
                         id="itemName"
                         name="name"
@@ -229,9 +258,7 @@ function MenuManager({ shopId }) {
                         required
                     />
 
-                    <label htmlFor="description">
-                        Description
-                    </label>
+                    <label htmlFor="description">Description</label>
                     <input
                         id="description"
                         name="description"
@@ -240,9 +267,7 @@ function MenuManager({ shopId }) {
                         onChange={handleChange}
                     />
 
-                    <label htmlFor="category">
-                        Category
-                    </label>
+                    <label htmlFor="category">Category</label>
                     <input
                         id="category"
                         name="category"
@@ -251,9 +276,7 @@ function MenuManager({ shopId }) {
                         onChange={handleChange}
                     />
 
-                    <label htmlFor="price">
-                        Price (RM)
-                    </label>
+                    <label htmlFor="price">Price (RM)</label>
                     <input
                         id="price"
                         name="price"
@@ -266,9 +289,7 @@ function MenuManager({ shopId }) {
                         required
                     />
 
-                    <label htmlFor="photoUrl">
-                        Image URL (Optional)
-                    </label>
+                    <label htmlFor="photoUrl">Image URL (Optional)</label>
                     <input
                         id="photoUrl"
                         name="photoUrl"
@@ -281,7 +302,7 @@ function MenuManager({ shopId }) {
                     <button
                         type="submit"
                         className="btn"
-                        disabled={busy}
+                        disabled={busy || !online}
                     >
                         {busy
                             ? 'Saving...'

@@ -25,20 +25,21 @@ Feature: Favourites (feature-favourites)
 - What was kept, changed, or rejected (with reasoning): Kept the modular layout inside src/features/favourites/, added the /favourites route and header link, and changed the favourite button style to btn-outline to match src/index.css.
 - One thing that went wrong (and the fix): FavouritesPage.jsx initially imported Link from react-router-dom instead of react-router, and src/index.css had a syntax error and link styling issue that broke page styles until fixed.
 
-3. 2410829 — LUQMAN AZHAD BIN NAZRULHISAM
+### 3. 2410829 — LUQMAN AZHAD BIN NAZRULHISAM
 
 **Firebase Setup and Configuration**
 
-- **Tool(s) used:** ChatGPT
+- **Tool(s) used:** ChatGPT (GPT-6)
 - **What was asked for:** Step-by-step guidance to configure Firebase services for the CampusEats group project, including Firebase project selection, Firebase Hosting initialization, deployment configuration, Firestore security rules, and Admin access management.
 - **What was kept, changed, or rejected (with reasoning):** Used the group Firebase project `campuseats-team11` instead of the separate personal project. Configured Firebase Hosting for the Vite application using the `dist` directory and SPA rewrite configuration. Updated Firestore security rules to support Admin permissions for managing vendors and menus while preserving existing user, favourites, search history, and vendor ownership permissions.
 - **One thing the AI got wrong (and the fix):** The initial guidance involved the separate personal Firebase project instead of the group's Firebase project. This was corrected by checking the project's `.env.local` configuration and confirming that `campuseats-team11` was the correct project.
 
-**Feature: Shop Search - v1.0**
+**Feature: Shop Search — v1.0**
 
-- **Tool(s) used:** ChatGPT
+- **Tool(s) used:** ChatGPT (GPT-6)
 - **What was asked for:** Step-by-step guidance and implementation support to develop the Shop Search feature inside `src/features/shop-search/`. This included creating a search interface, implementing search filtering for shop names, locations and menu items, developing recent search history using Firebase Firestore, synchronising user profile information after authentication, and configuring Firestore security rules to protect user data and shop-related search events.
 - **What was kept, changed, or rejected (with reasoning):** Kept the modular feature structure inside `src/features/shop-search/`, including `ShopSearch.jsx`, `useShopSearch.js` and `useSearchHistory.js`. Integrated the feature into `HomePage.jsx` and updated the search history hook to store personal search records under each authenticated user's UID. Added `searchEvents` records containing `shopId`, `query` and `createdAt` so search activity could be associated with the relevant shop. Updated `AuthProvider.jsx` to automatically create or update user profile documents in Firestore. Firestore security rules were also expanded to include user profile access, personal search history, vendor ownership verification and shop search event permissions.
+- **One thing the AI got wrong (and the fix):** Some initial implementation suggestions needed adjustment to match the existing project structure and Firestore security rules. I checked the actual project files and modified the implementation to maintain compatibility with the existing authentication and vendor data.
 
 **Week 10: Workbox and Caching Strategies**
 
@@ -47,12 +48,20 @@ Feature: Favourites (feature-favourites)
 - **What was kept, changed, or rejected (with reasoning):** Kept the existing CampusEats application structure, React Router routes, authentication providers, cart functionality, PWA icons and My Orders shortcut. Replaced the hand-written service worker and manifest configuration with `vite-plugin-pwa`. Added Workbox precaching and menu image caching with a 60-entry limit and 30-day expiration. Added `ReloadPrompt.jsx` to notify users about offline readiness and available updates.
 - **One thing the AI got wrong (and the fix):** The initial implementation guidance needed to be checked against the actual project files. I inspected the existing manifest, service worker and application structure before making changes, ensuring that existing routes, PWA icons and the My Orders shortcut were preserved. The production build was then tested successfully with Workbox generating the new service worker.
 
-**Personal Feature: Recently Viewed (B5 — 2410829)**
+**Personal Feature: Recently Viewed — Week 11 (2410829)**
 
 - **Tool(s) used:** ChatGPT (GPT-6)
-- **What was asked for:** Guidance to implement a Recently Viewed feature for CampusEats as required by the Week 10 personal feature mapping. This included storing recently viewed menu items in localStorage, displaying them on the homepage, preserving menu images and providing navigation links back to the vendor menu.
-- **What was kept, changed, or rejected (with reasoning):** Implemented `RecentlyViewed.jsx` and integrated it into `HomePage.jsx`. Updated `VendorPage.jsx` to save menu items when a vendor page is visited. The feature stores up to eight unique menu items and displays up to four items on the homepage. Menu thumbnails use the existing Workbox `menu-images` CacheFirst strategy.
-- **One thing the AI got wrong (and the fix):** The initial localStorage update order allowed older item data to overwrite newer data. This was corrected by changing the update order to prioritise the latest item data.
+- **What was asked for:** Guidance to implement and improve the Recently Viewed feature for CampusEats. This included tracking individual menu item clicks, storing recently viewed items in browser `localStorage`, synchronising the data with Firestore, displaying the section on the homepage, supporting offline access, and allowing users to revisit previously viewed menu items.
+- **What was kept, changed, or rejected (with reasoning):** Kept the modular feature structure inside `src/features/recently-viewed/`, including `RecentlyViewed.jsx`. Integrated the component into `HomePage.jsx` and updated `VendorPage.jsx` and `MenuItemCard.jsx` so individual menu items are recorded when clicked. The feature was updated to retain a maximum of five recently viewed items, provide a Clear All function, hide the section when no items are available, and allow users to navigate back to the corresponding vendor page. Local storage is used for local access, while Firestore synchronisation supports the user's account.
+- **One thing the AI got wrong (and the fix):** The initial implementation guidance suggested recording items when a vendor page was visited and initially used a different display limit. This did not match the intended behaviour. I corrected the implementation to record individual menu item clicks and limit the recently viewed list to five items.
+
+**Week 11: Offline-First Implementation and Testing**
+
+- **Tool(s) used:** ChatGPT (GPT-6)
+- **What was asked for:** Guidance to improve CampusEats offline functionality, review the Firestore persistent cache configuration, implement offline-aware behaviour in the Shop Manager and Menu Manager components, and create unit tests for the OfflineBanner component using Vitest and React Testing Library.
+- **What was kept, changed, or rejected (with reasoning):** Kept the existing Firebase configuration and enabled Firestore persistent local caching using `persistentLocalCache()` and `persistentMultipleTabManager()`. Updated `ShopManager.jsx` and `MenuManager.jsx` to use the existing Firestore service functions for shop and menu management. Added `OfflineBanner.test.jsx` to test the online and offline states of the offline notification component. Added Vitest and the required testing dependencies to `package.json`, together with the `test` and `test:watch` scripts. Updated the README.md to document the offline implementation and testing results.
+- **One thing the AI got wrong (and the fix):** The initial Vitest setup failed because the test environment was using Node instead of a browser-like environment. This caused a `document is not defined` error. I fixed it by enabling the `jsdom` environment for the test file.
+- **Testing results:** `npm test` passed with 2 out of 2 tests successful. `npm run build` completed successfully, and `npm run lint` completed with zero errors and one existing unused-parameter warning in `ReloadPrompt.jsx`.
 
 4. 2413483 - Ahmad Irfan Bin Mohd Hasan Basri
 
