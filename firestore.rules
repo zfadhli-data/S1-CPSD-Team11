@@ -1,3 +1,4 @@
+
 rules_version = '2';
 
 service cloud.firestore {
@@ -51,7 +52,6 @@ service cloud.firestore {
 
     match /users/{userId} {
 
-      // New accounts start with role "user".
       allow create:
         if signedIn()
         && request.auth.uid == userId
@@ -75,8 +75,6 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp
         && request.resource.data.lastLoginAt is timestamp;
 
-      // Users can update their profile,
-      // but cannot change role or createdAt.
       allow update:
         if signedIn()
         && request.auth.uid == userId
@@ -92,12 +90,10 @@ service cloud.firestore {
         && request.resource.data.displayName is string
         && request.resource.data.lastLoginAt is timestamp;
 
-      // Users can only read their own profile.
       allow get:
         if signedIn()
         && request.auth.uid == userId;
 
-      // Users cannot list or delete profiles.
       allow list, delete: if false;
 
       // ========================================
@@ -138,20 +134,49 @@ service cloud.firestore {
     }
 
     // ==========================================
+    // RECENTLY VIEWED
+    // ==========================================
+
+    match /recent/{userId} {
+
+      // Users can only access their own recent history.
+      allow read:
+        if signedIn()
+        && request.auth.uid == userId;
+
+      // Users can create or update their own recent history.
+      allow create, update:
+        if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'items',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'items',
+          'updatedAt'
+        ])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 8
+        && request.resource.data.updatedAt is timestamp;
+
+      // Users can delete only their own recent history.
+      allow delete:
+        if signedIn()
+        && request.auth.uid == userId;
+    }
+
+    // ==========================================
     // VENDORS
     // ==========================================
 
     match /vendors/{shopId} {
 
-      // Public can read vendor information.
       allow read: if true;
 
-      // Only admin can create or delete shops.
       allow create, delete:
         if isAdmin();
 
-      // Admin can update any shop.
-      // Vendor can update their own shop information only.
       allow update:
         if isAdmin()
         || (
@@ -172,10 +197,8 @@ service cloud.firestore {
 
       match /menu/{menuId} {
 
-        // Everyone can view menus.
         allow read: if true;
 
-        // Only shop owner or admin can manage menu items.
         allow create, update, delete:
           if shopOwner(shopId) || isAdmin();
       }
@@ -187,7 +210,6 @@ service cloud.firestore {
 
     match /orders/{orderId} {
 
-      // Student, vendor owner and admin can read orders.
       allow read:
         if signedIn()
         && (
@@ -196,17 +218,15 @@ service cloud.firestore {
           || isAdmin()
         );
 
-      // Students can create their own orders.
       allow create:
         if signedIn()
         && request.resource.data.studentUid == request.auth.uid
         && request.resource.data.status == 'Received'
         && request.resource.data.vendorOwnerUid ==
           get(
-              /databases/$(database)/documents/vendors/$(request.resource.data.vendorId)
-             ).data.ownerUid;
+            /databases/$(database)/documents/vendors/$(request.resource.data.vendorId)
+          ).data.ownerUid;
 
-      // Only the vendor owner can update order status.
       allow update:
         if signedIn()
         && resource.data.vendorOwnerUid == request.auth.uid
@@ -214,7 +234,6 @@ service cloud.firestore {
           .affectedKeys()
           .hasOnly(['status']);
 
-      // Orders cannot be deleted from the client.
       allow delete: if false;
     }
 

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 
@@ -10,6 +11,8 @@ import {
 import { db } from '../firebase.js'
 
 import { useVendors } from '../hooks/useVendors.js'
+import { useAuth } from '../hooks/useAuth.js'
+
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
@@ -24,10 +27,11 @@ import {
 
 import {
   saveRecentlyViewed,
-} from '../components/RecentlyViewed.jsx'
+} from '../features/recently-viewed'
 
 function VendorPage() {
   const { id } = useParams()
+  const { user } = useAuth()
 
   const {
     vendors,
@@ -74,6 +78,7 @@ function VendorPage() {
     )
 
     setMenuLoading(true)
+
     const unsubscribeMenu = onSnapshot(
       collection(db, 'vendors', id, 'menu'),
       (snapshot) => {
@@ -81,6 +86,7 @@ function VendorPage() {
           id: d.id,
           ...d.data(),
         }))
+
         setMenu(items)
         setMenuLoading(false)
       },
@@ -96,7 +102,7 @@ function VendorPage() {
     }
   }, [id])
 
-  // Category Filter remains unchanged
+  // Category Filter
   const {
     categories,
     selectedCategory,
@@ -112,7 +118,7 @@ function VendorPage() {
     vendorOwnerUid: ownerUid,
   }))
 
-  // Recently Viewed remains available
+  // Recently Viewed - Week 11 Offline-First Integration
   useEffect(() => {
     if (!vendor || !menu.length) return
 
@@ -124,8 +130,9 @@ function VendorPage() {
       vendorPath: `/vendor/${vendor.id}`,
     }))
 
-    saveRecentlyViewed(viewedItems)
-  }, [vendor, menu, ownerUid])
+    // Save locally and queue Firestore write for logged-in users
+    saveRecentlyViewed(user?.uid, viewedItems)
+  }, [vendor, menu, ownerUid, user?.uid])
 
   // Wait for vendor data, owner UID, and menu from Firestore
   if (loading || ownerLoading || menuLoading) return <Loading />
