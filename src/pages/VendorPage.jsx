@@ -19,11 +19,11 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import {
   CategoryFilter,
   useCategoryFilter,
-} from '../features/category-filter' // 2412181
+} from '../features/category-filter'
 
 import {
   QueueEstimator,
-} from '../features/queue-estimator' // 2413483
+} from '../features/queue-estimator'
 
 import {
   saveRecentlyViewed,
@@ -40,9 +40,8 @@ function VendorPage() {
     reload,
   } = useVendors()
 
-  const vendor = vendors.find((v) => v.id === id)
+  const vendor = vendors.find(v => v.id === id)
 
-  // Get vendor owner UID and menu subcollection from Firestore
   const [ownerUid, setOwnerUid] = useState(null)
   const [ownerLoading, setOwnerLoading] = useState(true)
   const [ownerError, setOwnerError] = useState('')
@@ -62,7 +61,7 @@ function VendorPage() {
 
     const unsubscribeVendor = onSnapshot(
       doc(db, 'vendors', id),
-      (snapshot) => {
+      snapshot => {
         setOwnerUid(
           snapshot.exists()
             ? snapshot.data().ownerUid ?? null
@@ -70,7 +69,7 @@ function VendorPage() {
         )
         setOwnerLoading(false)
       },
-      (err) => {
+      err => {
         console.error('Vendor owner error:', err)
         setOwnerError(err.message)
         setOwnerLoading(false)
@@ -81,8 +80,8 @@ function VendorPage() {
 
     const unsubscribeMenu = onSnapshot(
       collection(db, 'vendors', id, 'menu'),
-      (snapshot) => {
-        const items = snapshot.docs.map((d) => ({
+      snapshot => {
+        const items = snapshot.docs.map(d => ({
           id: d.id,
           ...d.data(),
         }))
@@ -90,7 +89,7 @@ function VendorPage() {
         setMenu(items)
         setMenuLoading(false)
       },
-      (err) => {
+      err => {
         console.error('Vendor menu error:', err)
         setMenuLoading(false)
       }
@@ -102,7 +101,6 @@ function VendorPage() {
     }
   }, [id])
 
-  // Category Filter
   const {
     categories,
     selectedCategory,
@@ -110,32 +108,28 @@ function VendorPage() {
     filteredItems,
   } = useCategoryFilter(menu)
 
-  // Add vendor information for checkout
-  const menuItems = filteredItems.map((item) => ({
+  const menuItems = filteredItems.map(item => ({
     ...item,
     vendorId: vendor?.id,
     vendorName: vendor?.name,
     vendorOwnerUid: ownerUid,
+    vendorPath: `/vendor/${vendor?.id}`,
   }))
 
-  // Recently Viewed - Week 11 Offline-First Integration
-  useEffect(() => {
-    if (!vendor || !menu.length) return
-
-    const viewedItems = menu.map((item) => ({
+  // Record only the menu item that the user clicks.
+  function handleViewItem(item) {
+    saveRecentlyViewed(user?.uid, {
       ...item,
       vendorId: vendor.id,
       vendorName: vendor.name,
       vendorOwnerUid: ownerUid,
       vendorPath: `/vendor/${vendor.id}`,
-    }))
+    })
+  }
 
-    // Save locally and queue Firestore write for logged-in users
-    saveRecentlyViewed(user?.uid, viewedItems)
-  }, [vendor, menu, ownerUid, user?.uid])
-
-  // Wait for vendor data, owner UID, and menu from Firestore
-  if (loading || ownerLoading || menuLoading) return <Loading />
+  if (loading || ownerLoading || menuLoading) {
+    return <Loading />
+  }
 
   if (error) {
     return (
@@ -149,15 +143,11 @@ function VendorPage() {
   if (!vendor) {
     return (
       <section>
-        <h2 className="section-title">
-          Vendor not found
-        </h2>
+        <h2 className="section-title">Vendor not found</h2>
 
         <p className="muted">
           There is no vendor called “{id}”.{' '}
-          <Link to="/">
-            Back to vendors
-          </Link>
+          <Link to="/">Back to vendors</Link>
         </p>
       </section>
     )
@@ -166,22 +156,15 @@ function VendorPage() {
   return (
     <section>
       <p>
-        <Link to="/">
-          ← All vendors
-        </Link>
+        <Link to="/">← All vendors</Link>
       </p>
 
-      <h2 className="section-title">
-        {vendor.name}
-      </h2>
+      <h2 className="section-title">{vendor.name}</h2>
 
       <p className="muted">
-        {vendor.location}
-        {' · '}
-        {vendor.openHours}
+        {vendor.location} · {vendor.openHours}
       </p>
 
-      {/* Owner information warning */}
       {ownerError && (
         <p className="field-error" role="alert">
           Could not load vendor information: {ownerError}
@@ -202,8 +185,10 @@ function VendorPage() {
         onSelectCategory={setSelectedCategory}
       />
 
-      {/* Menu remains visible */}
-      <MenuList items={menuItems} />
+      <MenuList
+        items={menuItems}
+        onView={handleViewItem}
+      />
     </section>
   )
 }
