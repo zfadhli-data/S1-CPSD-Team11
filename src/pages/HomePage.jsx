@@ -1,18 +1,40 @@
+
 import { useVendors } from '../hooks/useVendors.js'
-import { Loading, ErrorMessage } from '../components/Status.jsx'
+import {
+  Loading,
+  ErrorMessage,
+} from '../components/Status.jsx'
+
 import { ShopSearch } from '../features/shop-search/index.js'
-import RecentlyViewed from '../components/RecentlyViewed.jsx'
+
+import {
+  RecentlyViewed,
+} from '../features/recently-viewed'
 
 function HomePage() {
-  const { vendors, loading, error, reload } = useVendors()
+  const {
+    vendors,
+    loading,
+    error,
+    reload,
+  } = useVendors()
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+
+  if (error) {
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={reload}
+      />
+    )
+  }
 
   return (
     <section>
-      <ShopSearch vendors={vendors} />
       <RecentlyViewed />
+
+      <ShopSearch vendors={vendors} />
     </section>
   )
 }
