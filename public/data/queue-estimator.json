@@ -1,0 +1,7 @@
+{
+  "presets": [
+    { "label": "Fast (3 min/order)", "minutes": 3 },
+    { "label": "Normal (4 min/order)", "minutes": 4 },
+    { "label": "Slow (6 min/order)", "minutes": 6 }
+  ]
+}

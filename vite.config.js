@@ -42,6 +42,12 @@ export default defineConfig({
           },
           // Feature: Favourites - owner 2413645
           // Feature: Queue Estimator - owner 2413483
+          {
+            urlPattern: ({ url }) =>
+              url.pathname === '/data/queue-estimator.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'queue-estimator-data' },
+          },
           // Feature: Category Filter - owner 2412181
           // Feature: Shop Search - owner 2410829
           // App: menu photos (links to other sites) - Setup lead 2419593

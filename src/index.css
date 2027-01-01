@@ -1186,3 +1186,20 @@ a.card:hover {
     font-size: 14px;
   }
 }
+
+/* Feature: Queue Estimator · owner 2413483 — offline notes (Lab 11 B3) */
+.cache-note {
+  margin: 0.25rem 0 0.75rem;
+  color: #5c4300;
+  font-size: 0.85rem;
+}
+
+.pending-note {
+  margin: 0.4rem 0 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: #fff7e0;
+  color: #5c4300;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
