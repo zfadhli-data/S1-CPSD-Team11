@@ -1,5 +1,19 @@
-
 rules_version = '2';
+
+// ===============================================================
+// CampusEats (S1-CPSD-Team11) — Firestore Security Rules
+// Assumed Data Model & Feature Ownership:
+//   - /users/{userId}: email, displayName, role ('user'|'vendor'|'admin'), createdAt, lastLoginAt
+//   - /users/{userId}/favourites/{itemId} (2413645 — Favourites): itemId, name, category, price, savedAt
+//   - /users/{userId}/searchHistory/{searchId} (2410829 — Shop Search): query (1..100 chars), createdAt
+//   - /recent/{userId} (2410829 — Recently Viewed): items (list <= 8), updatedAt
+//   - /vendors/{shopId}: id, name, location, openHours, isOpen, ownerUid, seededAt
+//   - /vendors/{shopId}/menu/{menuId} (2412181 — Category Filter): id, name, description, price, category, available, popular, image
+//   - /orders/{orderId} (2419593 — Order Notes & Checkout): studentUid, vendorId, vendorOwnerUid, items[].note, total, status, createdAt
+//   - /orderNotes/{noteId} (2419593 — Order Notes): userId, orderSummary, note, createdAtClient, createdAt
+//   - /searchEvents/{searchId} (2410829 — Shop Search): shopId, query (1..100 chars), createdAt
+//   - /queueStatus/{shopId} (2413483 — Queue Estimator): shopId, prepMinutes (> 0), openOrders (>= 0), updatedAt, updatedBy
+// ===============================================================
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -38,12 +52,6 @@ service cloud.firestore {
         && get(
           /databases/$(database)/documents/vendors/$(shopId)
         ).data.ownerUid == request.auth.uid;
-    }
-
-    function vendorOwnerUid(shopId) {
-      return get(
-        /databases/$(database)/documents/vendors/$(shopId)
-      ).data.ownerUid;
     }
 
     // ==========================================
@@ -95,48 +103,51 @@ service cloud.firestore {
         && request.auth.uid == userId;
 
       allow list, delete: if false;
-
-      // ========================================
-      // FAVOURITES
-      // ========================================
-
-      match /favourites/{itemId} {
-
-        allow read, write:
-          if signedIn()
-          && request.auth.uid == userId;
-      }
-
-      // ========================================
-      // PERSONAL SEARCH HISTORY
-      // ========================================
-
-      match /searchHistory/{searchId} {
-
-        allow read, delete:
-          if signedIn()
-          && request.auth.uid == userId;
-
-        allow create:
-          if signedIn()
-          && request.auth.uid == userId
-          && request.resource.data.keys().hasOnly([
-            'query',
-            'createdAt'
-          ])
-          && request.resource.data.query is string
-          && request.resource.data.query.size() > 0
-          && request.resource.data.query.size() <= 100
-          && request.resource.data.createdAt is timestamp;
-
-        allow update: if false;
-      }
     }
 
     // ==========================================
-    // RECENTLY VIEWED
+    // FAVOURITES (2413645)
     // ==========================================
 
+    // Feature: Favourites · owner 2413645
+    match /users/{userId}/favourites/{itemId} {
+
+      allow read, write:
+        if signedIn()
+        && request.auth.uid == userId;
+    }
+
+    // ==========================================
+    // PERSONAL SEARCH HISTORY (2410829)
+    // ==========================================
+
+    // Feature: Shop Search (Search History) · owner 2410829
+    match /users/{userId}/searchHistory/{searchId} {
+
+      allow read, delete:
+        if signedIn()
+        && request.auth.uid == userId;
+
+      allow create:
+        if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'query',
+          'createdAt'
+        ])
+        && request.resource.data.query is string
+        && request.resource.data.query.size() > 0
+        && request.resource.data.query.size() <= 100
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if false;
+    }
+
+    // ==========================================
+    // RECENTLY VIEWED (2410829)
+    // ==========================================
+
+    // Feature: Recently Viewed · owner 2410829
     match /recent/{userId} {
 
       // Users can only access their own recent history.
@@ -190,24 +201,26 @@ service cloud.firestore {
               'isOpen'
             ])
         );
-
-      // ========================================
-      // VENDOR MENU
-      // ========================================
-
-      match /menu/{menuId} {
-
-        allow read: if true;
-
-        allow create, update, delete:
-          if shopOwner(shopId) || isAdmin();
-      }
     }
 
     // ==========================================
-    // ORDERS
+    // VENDOR MENU & CATEGORY FILTER (2412181)
     // ==========================================
 
+    // Feature: Category Filter · owner 2412181
+    match /vendors/{shopId}/menu/{menuId} {
+
+      allow read: if true;
+
+      allow create, update, delete:
+        if shopOwner(shopId) || isAdmin();
+    }
+
+    // ==========================================
+    // ORDERS & ORDER NOTES (2419593)
+    // ==========================================
+
+    // Feature: Order Notes · owner 2419593
     match /orders/{orderId} {
 
       allow read:
@@ -237,10 +250,36 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Feature: Order Notes (Saved Notes) · owner 2419593
+    match /orderNotes/{noteId} {
+
+      allow read:
+        if signedIn()
+        && resource.data.userId == request.auth.uid;
+
+      allow create:
+        if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'userId',
+          'orderSummary',
+          'note',
+          'createdAtClient',
+          'createdAt'
+        ])
+        && request.resource.data.note is string
+        && request.resource.data.note.size() > 0
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.createdAt is timestamp;
+
+      allow update, delete: if false;
+    }
+
     // ==========================================
-    // SHOP SEARCH EVENTS
+    // SHOP SEARCH EVENTS (2410829)
     // ==========================================
 
+    // Feature: Shop Search · owner 2410829
     match /searchEvents/{searchId} {
 
       allow create:
@@ -266,9 +305,10 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // QUEUE ESTIMATOR
+    // QUEUE ESTIMATOR (2413483)
     // ==========================================
 
+    // Feature: Queue Estimator · owner 2413483
     match /queueStatus/{shopId} {
 
       allow read: if true;
