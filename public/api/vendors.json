@@ -82,7 +82,7 @@
         "category": "Rice",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/nasi-ayam-penyet.jpg"
       },
       {
         "id": "2413483-m2",
@@ -92,7 +92,7 @@
         "category": "Rice",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/nasi-goreng-kampung.jpg"
       },
       {
         "id": "2413483-m3",
@@ -102,7 +102,7 @@
         "category": "Rice",
         "available": false,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/nasi-lemak-telur.jpg"
       },
       {
         "id": "2413483-m4",
@@ -112,7 +112,7 @@
         "category": "Noodles",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/laksa-johor.jpg"
       },
       {
         "id": "2413483-m5",
@@ -122,7 +122,7 @@
         "category": "Noodles",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/mee-goreng-mamak.jpg"
       },
       {
         "id": "2413483-m6",
@@ -132,7 +132,7 @@
         "category": "Drinks",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/air-bandung.jpg"
       },
       {
         "id": "2413483-m7",
@@ -142,7 +142,7 @@
         "category": "Drinks",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/teh-tarik.jpg"
       },
       {
         "id": "2413483-m8",
@@ -152,7 +152,7 @@
         "category": "Drinks",
         "available": true,
         "popular": false,
-        "image": "/images/hasanbasri/*.jpg"
+        "image": "/images/hasan/milo-ais.jpg"
       }
     ]
   },
