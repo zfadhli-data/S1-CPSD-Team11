@@ -204,9 +204,11 @@ npm test
 | --------------- | --------------------- |
 | `npm test`      | Passed — 2/2 tests    |
 | `npm run build` | Passed                |
-| `npm run lint`  | Passed with 1 warning |
+| `npm run lint`  | Passed — 0 warnings   |
 
-The lint warning relates to an unused `registration` parameter in `src/components/ReloadPrompt.jsx`. It does not prevent the build from completing successfully.
+The earlier lint warning (unused `registration` parameter in `src/components/ReloadPrompt.jsx`) has been fixed.
+
+The production build splits React, Firebase Auth and Firestore into separate vendor chunks (see `build` in `vite.config.js`) so the app code stays small and vendor libraries can be cached independently.
 
 ---
 
