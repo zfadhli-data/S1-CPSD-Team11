@@ -1,6 +1,6 @@
 AI Usage Log
 
-1. 2412181 - HADDIF ASJAD BIN AHMAD HADISHAM
+1. ### 2412181 - HADDIF ASJAD BIN AHMAD HADISHAM
 
 Week 9 (Shop Setup - 2412181-Stall-1)
 
@@ -16,7 +16,14 @@ Week 10-12 (Feature: Category Filter - v1.0)
 - What was kept, changed, or rejected (with reasoning): Keep the three new filter files inside 'src/features/category-filter'. Instead of replacing the whole 'VendorPage.jsx', i only add a few lines of code so i wouldnt mess with the entire page code.
 - One thing the AI got wrong (and the fix): It told me to put the new filter hook at wrong location which making the web broke and the screen become white, after checking the console, i correct the problem by placing 2 lines of code at their proper place.
 
-2. 2413645 - AHMAD SYAQEEB BIN SUHAIMI
+Week 11 (Feature: Category Filter — Offline Support, v1.1)
+
+- Tool(s) used: ChatGPT (GPT-6)
+- What was asked for: Step-by-step guidance to adapt my existing Category Filter feature for the Week 11 offline-first requirement. This included using Firestore `where` queries to filter cached menu documents, displaying cache status, configuring Workbox caching for supporting feature information, and testing the filter while offline.
+- What was kept, changed, or rejected (with reasoning): Kept the existing Category Filter feature and modified its implementation to retrieve available categories dynamically from the vendor's Firestore menu items. Added Firestore `where` queries to retrieve matching menu items and used `fromCache` metadata to display a saved-copy notification. Added a Workbox `StaleWhileRevalidate` rule for the supporting Category Filter JSON file using the `category-filter-data` cache. Tested the feature using the production build and Chrome DevTools offline simulation.
+- One thing the AI got wrong (and the fix): The AI initially suggested using hard-coded category names. This would not match every vendor's actual menu categories. I changed the implementation to derive categories dynamically from the menu documents stored in Firestore.
+
+2. ### 2413645 - AHMAD SYAQEEB BIN SUHAIMI
 
 Feature: Favourites (feature-favourites)
 
