@@ -193,16 +193,17 @@ npm test
 
 **Test Results:**
 
-- Test files: 1 passed.
-- Total tests: 2 passed.
+- Test files: 2 passed (`OfflineBanner.test.jsx`, `useShopSearch.test.jsx`).
+- Total tests: 5 passed.
 - Online state: Passed.
 - Offline state: Passed.
+- Shop Search (by shop name, Firestore menu subcollection items, and empty match): Passed.
 
 ### 6.4 Build and Code Quality
 
 | Command         | Result                |
 | --------------- | --------------------- |
-| `npm test`      | Passed — 2/2 tests    |
+| `npm test`      | Passed — 5/5 tests    |
 | `npm run build` | Passed                |
 | `npm run lint`  | Passed — 0 warnings   |
 
