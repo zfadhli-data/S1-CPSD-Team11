@@ -21,7 +21,7 @@ CampusEats uses `vite-plugin-pwa` and Workbox to generate and manage its service
 ### 2.1 Workbox Configuration
 
 - Service worker generation: `generateSW`
-- Update strategy: `prompt`
+- Update strategy: `autoUpdate`
 - Precache: JavaScript, CSS, HTML, SVG, PNG and Web App Manifest files.
 - Navigation fallback: `/index.html`
 - Navigation denylist: `/__/` routes to keep Firebase authentication requests online.
@@ -46,15 +46,15 @@ CacheFirst is suitable for menu images because previously cached images can be d
 | Menu photos                               | `menu-images`       | CacheFirst                    | Reuses previously cached images.                                                      |
 | Firestore data                            | Firebase SDK        | Firestore offline persistence | Supports cached reads and queued writes.                                              |
 
-### 2.4 Service Worker Update Prompt
+### 3 Service Worker Auto-Update
 
-CampusEats uses `registerType: 'prompt'` to notify users when a new application version is available. Users can select Reload to activate the update or Close to continue using the current version.
+CampusEats uses `registerType: 'autoUpdate'` to activate new service worker versions automatically. Users do not need to manually approve an update.
 
-The application also displays an offline-ready notification when the service worker has cached the required resources.
+The ReloadPrompt component also displays an offline-ready notification when the service worker has cached the required resources.
 
 ---
 
-## 3. Personal Feature — Shop Search (2410829)
+## 4. Personal Feature — Shop Search (2410829)
 
 The Shop Search feature allows users to search for shops available in CampusEats.
 
@@ -62,7 +62,7 @@ The Shop Search feature allows users to search for shops available in CampusEats
 - Allows users to enter a search query.
 - Displays matching shop results based on the search input.
 
-## 4. Personal Feature — Recently Viewed (2410829)
+## 4.1 Personal Feature — Recently Viewed (2410829)
 
 The Recently Viewed feature allows users to revisit menu items they have previously viewed.
 
@@ -78,13 +78,26 @@ The Recently Viewed feature allows users to revisit menu items they have previou
 - Displays the section again when a user views another menu item.
 - Allows users to click a recently viewed item to navigate to its corresponding vendor page.
 
-## 4.5 Personal Feature — Favourites (2413645)
+## 4.2 Personal Feature — Favourites (2413645)
 
 The Favourites feature lets signed-in users save and manage favourite menu items from Pinggan Panas and other shops.
 
 - Uses real-time Firestore listeners with metadata changes enabled to detect pending writes and cached reads.
 - Shows a waiting-to-sync indicator while offline changes are queued and clears it once synced.
 - Favourites data belongs to Firestore (Week 11 offline persistence), so no separate Workbox runtime cache rule is needed.
+
+## 4.3 Personal Feature — Category Filter (2412181)
+
+The Category Filter feature allows customers to filter menu items by their food categories.
+
+### Main Functionality
+
+- Displays available categories dynamically based on the vendor's menu items stored in Firestore.
+- Allows customers to select a category to display matching menu items.
+- Uses Firestore `where` queries to retrieve menu items matching the selected category.
+- Supports offline category filtering using previously cached Firestore menu documents.
+- Displays a saved-copy notification when menu data is retrieved from the local cache.
+- Uses Workbox to cache fixed Category Filter information through the `category-filter-data` cache.
 
 ---
 
@@ -129,7 +142,7 @@ Actual offline write synchronisation should be verified through browser testing 
 | What                               | Handled By                          | Strategy / Behaviour                                           | Owner                |
 | ---------------------------------- | ----------------------------------- | -------------------------------------------------------------- | -------------------- |
 | App shell (HTML, JS, CSS, icons)   | Workbox precache                    | Precache                                                       | Setup Lead (2419593) |
-| Page URLs (`/shop/:id`, `/orders`) | Navigation fallback                 | `/index.html`                                                  | Setup Lead (2419593) |
+| Page URLs (`/vendor/:id`, `/orders`) | Navigation fallback               | `/index.html`                                                  | Setup Lead (2419593) |
 | `/__/auth/` (Google sign-in)       | Navigation denylist                 | Network only                                                   | Setup Lead (2419593) |
 | Menu photos                        | `menu-images`                       | CacheFirst                                                     | Setup Lead (2419593) |
 | Firestore data                     | Firestore cache                     | Cached reads and queued writes                                 | Setup Lead (2419593) |
@@ -137,6 +150,8 @@ Actual offline write synchronisation should be verified through browser testing 
 | Order notes screen                 | Firestore cache                     | Saved inside queued order ("Waiting to send")                  | 2419593              |
 | Recently Viewed                    | `localStorage` and Firestore        | Local storage with Firestore synchronisation                   | 2410829              |
 | Favourites                         | Firestore cache and `useFavourites` | Local cache reads and queued writes with waiting-to-sync state | 2413645              |
+| Category Filter help data         | `category-filter-data`               | StaleWhileRevalidate                                           | 2412181 |
+| Category-filtered menu results    | Firestore cache (`useCategoryMenu`)  | Firestore `where` query with cached reads and `fromCache` status| 2412181 |
 
 ---
 
@@ -153,7 +168,22 @@ The following test cases were implemented:
 | Online state  | Offline banner is not displayed when the user is online. | Passed |
 | Offline state | Offline banner is displayed when the user is offline.    | Passed |
 
-### 6.2 Test Execution
+### 6.2 Category Filter Offline Testing
+
+The Category Filter was tested using the production build and Chrome DevTools offline simulation.
+
+| Test Case | Expected Behaviour | Result |
+|---|---|---|
+| Load vendor menu online | Menu items and available categories load successfully. | Passed |
+| Cache Category Filter JSON | JSON file is stored in Workbox Cache Storage. | Passed |
+| Reload vendor page offline | Previously loaded menu items remain available. | Passed |
+| Select All offline | All 8 menu items are displayed. | Passed |
+| Select Drinks offline | 3 matching drinks are displayed. | Passed |
+| Select Noodle offline | 3 matching noodle items are displayed. | Passed |
+| Select Side Dish offline | 2 matching side dishes are displayed. | Passed |
+| Reconnect to internet | Application returns to normal online behaviour. | Passed |
+
+### 6.3 Test Execution
 
 Run the automated tests using:
 
@@ -168,7 +198,7 @@ npm test
 - Online state: Passed.
 - Offline state: Passed.
 
-### 6.3 Build and Code Quality
+### 6.4 Build and Code Quality
 
 | Command         | Result                |
 | --------------- | --------------------- |
