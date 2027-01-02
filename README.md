@@ -193,20 +193,23 @@ npm test
 
 **Test Results:**
 
-- Test files: 1 passed.
-- Total tests: 2 passed.
+- Test files: 2 passed (`OfflineBanner.test.jsx`, `useShopSearch.test.jsx`).
+- Total tests: 5 passed.
 - Online state: Passed.
 - Offline state: Passed.
+- Shop Search (by shop name, Firestore menu subcollection items, and empty match): Passed.
 
 ### 6.4 Build and Code Quality
 
 | Command         | Result                |
 | --------------- | --------------------- |
-| `npm test`      | Passed — 2/2 tests    |
+| `npm test`      | Passed — 5/5 tests    |
 | `npm run build` | Passed                |
-| `npm run lint`  | Passed with 1 warning |
+| `npm run lint`  | Passed — 0 warnings   |
 
-The lint warning relates to an unused `registration` parameter in `src/components/ReloadPrompt.jsx`. It does not prevent the build from completing successfully.
+The earlier lint warning (unused `registration` parameter in `src/components/ReloadPrompt.jsx`) has been fixed.
+
+The production build splits React, Firebase Auth and Firestore into separate vendor chunks (see `build` in `vite.config.js`) so the app code stays small and vendor libraries can be cached independently.
 
 ---
 

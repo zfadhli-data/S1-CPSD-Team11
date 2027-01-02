@@ -4,6 +4,24 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // Group project v1.1 - Setup lead 2419593
 export default defineConfig({
+  // Split large vendor libraries into separate chunks so the main bundle
+  // stays under the 500 kB warning and browsers can cache them independently.
+  build: {
+    // The Firestore SDK alone is ~556 kB minified and cannot be split further
+    // without lazy-loading Firestore, so allow chunks up to 600 kB.
+    chunkSizeWarningLimit: 600,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "firebase-firestore", test: /node_modules[\\/]@firebase[\\/]firestore/, priority: 20 },
+            { name: "firebase-auth", test: /node_modules[\\/]@firebase[\\/]auth/, priority: 20 },
+            { name: "react", test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
