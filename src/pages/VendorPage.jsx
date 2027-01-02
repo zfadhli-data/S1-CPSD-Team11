@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import {
-  collection,
   doc,
   onSnapshot,
 } from 'firebase/firestore'
@@ -20,6 +19,9 @@ import {
   CategoryFilter,
   useCategoryFilter,
 } from '../features/category-filter'
+
+import { useCategoryData } from '../features/category-filter/useCategoryData.js'
+import { useCategoryMenu } from '../features/category-filter/useCategoryMenu.js'
 
 import {
   QueueEstimator,
@@ -45,13 +47,29 @@ function VendorPage() {
   const [ownerUid, setOwnerUid] = useState(null)
   const [ownerLoading, setOwnerLoading] = useState(true)
   const [ownerError, setOwnerError] = useState('')
-  const [menu, setMenu] = useState([])
-  const [menuLoading, setMenuLoading] = useState(true)
 
+  // Load fixed Category Filter information through Workbox.
+  const categoryData = useCategoryData()
+
+  // Manage the selected category.
+  const {
+    selectedCategory,
+    setSelectedCategory,
+  } = useCategoryFilter()
+
+  // Retrieve menu items and available categories from Firestore.
+  const {
+    items: menu,
+    categories,
+    loading: menuLoading,
+    fromCache: menuFromCache,
+    error: menuError,
+  } = useCategoryMenu(id, selectedCategory)
+
+  // Listen to vendor ownership information.
   useEffect(() => {
     if (!id) {
       setOwnerLoading(false)
-      setMenuLoading(false)
       return
     }
 
@@ -76,39 +94,13 @@ function VendorPage() {
       }
     )
 
-    setMenuLoading(true)
-
-    const unsubscribeMenu = onSnapshot(
-      collection(db, 'vendors', id, 'menu'),
-      snapshot => {
-        const items = snapshot.docs.map(d => ({
-          id: d.id,
-          ...d.data(),
-        }))
-
-        setMenu(items)
-        setMenuLoading(false)
-      },
-      err => {
-        console.error('Vendor menu error:', err)
-        setMenuLoading(false)
-      }
-    )
-
     return () => {
       unsubscribeVendor()
-      unsubscribeMenu()
     }
   }, [id])
 
-  const {
-    categories,
-    selectedCategory,
-    setSelectedCategory,
-    filteredItems,
-  } = useCategoryFilter(menu)
-
-  const menuItems = filteredItems.map(item => ({
+  // Attach vendor information to each menu item.
+  const menuItems = menu.map(item => ({
     ...item,
     vendorId: vendor?.id,
     vendorName: vendor?.name,
@@ -171,6 +163,12 @@ function VendorPage() {
         </p>
       )}
 
+      {menuError && (
+        <p className="field-error" role="alert">
+          Could not load menu: {menuError}
+        </p>
+      )}
+
       {!ownerLoading && !ownerUid && !ownerError && (
         <p className="muted">
           Vendor ownership information is unavailable.
@@ -178,6 +176,18 @@ function VendorPage() {
       )}
 
       <QueueEstimator shopId={vendor.id} />
+
+      {categoryData.map((item, index) => (
+        <p className="muted" key={index}>
+          {item}
+        </p>
+      ))}
+
+      {menuFromCache && (
+        <p className="muted" role="status">
+          Saved copy from your last visit.
+        </p>
+      )}
 
       <CategoryFilter
         categories={categories}

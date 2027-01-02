@@ -64,6 +64,16 @@ export default defineConfig({
             options: { cacheName: 'queue-estimator-data' },
           },
           // Feature: Category Filter - owner 2412181
+          {
+            urlPattern: ({ url }) =>
+              url.pathname === '/data/category-filter.json',
+
+            handler: 'StaleWhileRevalidate',
+
+            options: {
+              cacheName: 'category-filter-data',
+            },
+          },
           // Feature: Shop Search - owner 2410829
           // App: menu photos (links to other sites) - Setup lead 2419593
           {
