@@ -14,7 +14,7 @@
         "category": "Rice",
         "available": true,
         "popular": false,
-        "image": "/images/pinggan-panas/*.jpg"
+        "image": "/images/pinggan/nasi-goreng-kampung.jpg"
       },
       {
         "id": "2413645-2",
@@ -24,7 +24,7 @@
         "category": "Drinks",
         "available": true,
         "popular": false,
-        "image": "/images/pinggan-panas/*.jpg"
+        "image": "/images/pinggan/teh-tarik-ais.jpg"
       }
     ]
   },
