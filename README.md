@@ -127,6 +127,8 @@ Actual offline write synchronisation should be verified through browser testing 
 | Firestore data | Firestore cache | Cached reads and queued writes | Setup Lead (2419593) |
 | Order notes presets | `order-notes-data` | StaleWhileRevalidate | 2419593 |
 | Order notes screen | Firestore cache | Saved inside queued order ("Waiting to send") | 2419593 |
+| Queue estimator presets | `queue-estimator-data` | StaleWhileRevalidate | 2413483 |
+| Queue estimator screen | Firestore cache | Saved queue status shown; owner controls disabled offline | 2413483 |
 | Recently Viewed | `localStorage` and Firestore | Local storage with Firestore synchronisation | 2410829 |
 
 ---

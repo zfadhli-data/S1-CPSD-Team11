@@ -3,17 +3,15 @@ import { useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../../firebase.js';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useOnlineStatus } from '../../hooks/useOnlineStatus.js';
 import { useQueueEstimator } from './useQueueEstimator.js';
-
-const SPEED_PRESETS = [
-  { label: 'Fast (3 min/order)', minutes: 3 },
-  { label: 'Normal (4 min/order)', minutes: 4 },
-  { label: 'Slow (6 min/order)', minutes: 6 },
-];
 
 export function QueueEstimator({ shopId }) {
   const { user } = useAuth();
+  const online = useOnlineStatus();
   const queueState = useQueueEstimator(shopId);
+  const speedPresets = queueState.speedPresets ?? [];
+  const fromCache = Boolean(queueState.fromCache);
 
   const [isOwner, setIsOwner] = useState(false);
   const [ordersInput, setOrdersInput] = useState('');
@@ -88,7 +86,7 @@ export function QueueEstimator({ shopId }) {
     queueState.saveQueueStatus;
 
   const handlePresetClick = async (minutes) => {
-    if (!saveQueue) return;
+    if (!saveQueue || !online) return;
     setSaving(true);
     setMessage('');
     setIsError(false);
@@ -109,7 +107,7 @@ export function QueueEstimator({ shopId }) {
 
   const handleOrdersSubmit = async (e) => {
     e.preventDefault();
-    if (!saveQueue) return;
+    if (!saveQueue || !online) return;
     const parsed = Number(ordersInput);
     if (!Number.isFinite(parsed) || parsed < 0) return;
 
@@ -146,20 +144,30 @@ export function QueueEstimator({ shopId }) {
         {safePrepMinutes} min per order
       </p>
 
+      {fromCache && (
+        <p className="cache-note">Saved copy from your last visit.</p>
+      )}
+
       {isOwner && (
         <div style={{ marginTop: '0.75rem' }}>
+          {!online && (
+            <p className="muted">
+              Updating the queue needs a connection. Presets and open orders
+              can be changed again when you are back online.
+            </p>
+          )}
           <div
             className="history-list"
             role="group"
             aria-label="Preparation speed"
           >
-            {SPEED_PRESETS.map((preset) => {
+            {speedPresets.map((preset) => {
               const isActive = safePrepMinutes === preset.minutes;
               return (
                 <button
                   key={preset.minutes}
                   type="button"
-                  disabled={saving}
+                  disabled={saving || !online}
                   onClick={() => handlePresetClick(preset.minutes)}
                   className="history-chip"
                   style={
@@ -192,11 +200,12 @@ export function QueueEstimator({ shopId }) {
               value={ordersInput}
               onChange={(e) => setOrdersInput(e.target.value)}
               aria-label="Open orders count"
+              disabled={!online}
             />
             <button
               type="submit"
               className="search-button"
-              disabled={saving || ordersInput === ''}
+              disabled={saving || ordersInput === '' || !online}
             >
               Update open orders
             </button>
