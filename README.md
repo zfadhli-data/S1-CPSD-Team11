@@ -1,16 +1,16 @@
 # S1-CPSD-Team11 — Section 1 Group 11
 
-**Live Application:** https://campuseats-team11.web.app
+**Live Application:** [https://campuseats-team11.web.app](https://campuseats-team11.web.app)
 
 ## 1. Group Members
 
-| Matric | Name | Role | Assigned Shop | Personal Feature | Branch |
-|---|---|---|---|---|---|
-| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN | Setup Lead | Kafe Mahallah Zubair | Order Notes | `feature-order-notes` |
-| 2413645 | Syaqeeb | Member | Pinggan Panas | Favourites | `feature-favourites` |
-| 2413483 | Ahmad Irfan Bin Mohd Hasan Basri | Member | Kafe Hasan Basri | Queue Estimator | `feature-queueEstimator` |
-| 2412181 | HADDIF ASJAD BIN AHMAD HADISHAM | Member | Haddif Western Chef | Category Filter | `feature-category-filter` |
-| 2410829 | Luqman Azhad Bin Nazrulhisam | Member | Barakah Cafe | Shop Search & Recently Viewed | `shop-2410829` / `feature-shop-search` / `feature/2410829-recently-viewed-week11` |
+| Matric  | Name                             | Role       | Assigned Shop        | Personal Feature              | Branch                                                                            |
+| ------- | -------------------------------- | ---------- | -------------------- | ----------------------------- | --------------------------------------------------------------------------------- |
+| 2419593 | CHE ZULFADHLI BIN CHE RUSLAN     | Setup Lead | Kafe Mahallah Zubair | Order Notes                   | `feature-order-notes`                                                             |
+| 2413645 | Syaqeeb                          | Member     | Pinggan Panas        | Favourites                    | `feature-favourites`                                                              |
+| 2413483 | Ahmad Irfan Bin Mohd Hasan Basri | Member     | Kafe Hasan Basri     | Queue Estimator               | `feature-queueEstimator`                                                          |
+| 2412181 | HADDIF ASJAD BIN AHMAD HADISHAM  | Member     | Haddif Western Chef  | Category Filter               | `feature-category-filter`                                                         |
+| 2410829 | Luqman Azhad Bin Nazrulhisam     | Member     | Barakah Cafe         | Shop Search & Recently Viewed | `shop-2410829` / `feature-shop-search` / `feature/2410829-recently-viewed-week11` |
 
 ---
 
@@ -38,13 +38,13 @@ CacheFirst is suitable for menu images because previously cached images can be d
 
 ### 2.3 Offline Behaviour
 
-| Request | Handled By | Strategy | Reason |
-|---|---|---|---|
-| App shell (HTML, JS, CSS) | Workbox precache | Precache | Allows the application shell to load offline. |
-| Page URLs (e.g. `/vendor/:id`, `/orders`) | Navigation fallback | `/index.html` | Loads the React application shell offline. Page data may still depend on cached data. |
-| `/__/auth/` | Navigation denylist | Network only | Firebase authentication requires an online connection. |
-| Menu photos | `menu-images` | CacheFirst | Reuses previously cached images. |
-| Firestore data | Firebase SDK | Firestore offline persistence | Supports cached reads and queued writes. |
+| Request                                   | Handled By          | Strategy                      | Reason                                                                                |
+| ----------------------------------------- | ------------------- | ----------------------------- | ------------------------------------------------------------------------------------- |
+| App shell (HTML, JS, CSS)                 | Workbox precache    | Precache                      | Allows the application shell to load offline.                                         |
+| Page URLs (e.g. `/vendor/:id`, `/orders`) | Navigation fallback | `/index.html`                 | Loads the React application shell offline. Page data may still depend on cached data. |
+| `/__/auth/`                               | Navigation denylist | Network only                  | Firebase authentication requires an online connection.                                |
+| Menu photos                               | `menu-images`       | CacheFirst                    | Reuses previously cached images.                                                      |
+| Firestore data                            | Firebase SDK        | Firestore offline persistence | Supports cached reads and queued writes.                                              |
 
 ### 2.4 Service Worker Update Prompt
 
@@ -77,6 +77,14 @@ The Recently Viewed feature allows users to revisit menu items they have previou
 - Automatically hides the section when there are no recorded items.
 - Displays the section again when a user views another menu item.
 - Allows users to click a recently viewed item to navigate to its corresponding vendor page.
+
+## 4.5 Personal Feature — Favourites (2413645)
+
+The Favourites feature lets signed-in users save and manage favourite menu items from Pinggan Panas and other shops.
+
+- Uses real-time Firestore listeners with metadata changes enabled to detect pending writes and cached reads.
+- Shows a waiting-to-sync indicator while offline changes are queued and clears it once synced.
+- Favourites data belongs to Firestore (Week 11 offline persistence), so no separate Workbox runtime cache rule is needed.
 
 ---
 
@@ -118,18 +126,17 @@ Actual offline write synchronisation should be verified through browser testing 
 
 ### 5.4 Offline Behaviour (v1.1)
 
-| What | Handled By | Strategy / Behaviour | Owner |
-|---|---|---|---|
-| App shell (HTML, JS, CSS, icons) | Workbox precache | Precache | Setup Lead (2419593) |
-| Page URLs (`/shop/:id`, `/orders`) | Navigation fallback | `/index.html` | Setup Lead (2419593) |
-| `/__/auth/` (Google sign-in) | Navigation denylist | Network only | Setup Lead (2419593) |
-| Menu photos | `menu-images` | CacheFirst | Setup Lead (2419593) |
-| Firestore data | Firestore cache | Cached reads and queued writes | Setup Lead (2419593) |
-| Order notes presets | `order-notes-data` | StaleWhileRevalidate | 2419593 |
-| Order notes screen | Firestore cache | Saved inside queued order ("Waiting to send") | 2419593 |
-| Queue estimator presets | `queue-estimator-data` | StaleWhileRevalidate | 2413483 |
-| Queue estimator screen | Firestore cache | Saved queue status shown; owner controls disabled offline | 2413483 |
-| Recently Viewed | `localStorage` and Firestore | Local storage with Firestore synchronisation | 2410829 |
+| What                               | Handled By                          | Strategy / Behaviour                                           | Owner                |
+| ---------------------------------- | ----------------------------------- | -------------------------------------------------------------- | -------------------- |
+| App shell (HTML, JS, CSS, icons)   | Workbox precache                    | Precache                                                       | Setup Lead (2419593) |
+| Page URLs (`/shop/:id`, `/orders`) | Navigation fallback                 | `/index.html`                                                  | Setup Lead (2419593) |
+| `/__/auth/` (Google sign-in)       | Navigation denylist                 | Network only                                                   | Setup Lead (2419593) |
+| Menu photos                        | `menu-images`                       | CacheFirst                                                     | Setup Lead (2419593) |
+| Firestore data                     | Firestore cache                     | Cached reads and queued writes                                 | Setup Lead (2419593) |
+| Order notes presets                | `order-notes-data`                  | StaleWhileRevalidate                                           | 2419593              |
+| Order notes screen                 | Firestore cache                     | Saved inside queued order ("Waiting to send")                  | 2419593              |
+| Recently Viewed                    | `localStorage` and Firestore        | Local storage with Firestore synchronisation                   | 2410829              |
+| Favourites                         | Firestore cache and `useFavourites` | Local cache reads and queued writes with waiting-to-sync state | 2413645              |
 
 ---
 
@@ -141,10 +148,10 @@ CampusEats uses Vitest and React Testing Library to verify the offline notificat
 
 The following test cases were implemented:
 
-| Test Case | Expected Behaviour | Result |
-|---|---|---|
-| Online state | Offline banner is not displayed when the user is online. | Passed |
-| Offline state | Offline banner is displayed when the user is offline. | Passed |
+| Test Case     | Expected Behaviour                                       | Result |
+| ------------- | -------------------------------------------------------- | ------ |
+| Online state  | Offline banner is not displayed when the user is online. | Passed |
+| Offline state | Offline banner is displayed when the user is offline.    | Passed |
 
 ### 6.2 Test Execution
 
@@ -163,11 +170,11 @@ npm test
 
 ### 6.3 Build and Code Quality
 
-| Command | Result |
-|---|---|
-| `npm test` | Passed — 2/2 tests |
-| `npm run build` | Passed |
-| `npm run lint` | Passed with 1 warning |
+| Command         | Result                |
+| --------------- | --------------------- |
+| `npm test`      | Passed — 2/2 tests    |
+| `npm run build` | Passed                |
+| `npm run lint`  | Passed with 1 warning |
 
 The lint warning relates to an unused `registration` parameter in `src/components/ReloadPrompt.jsx`. It does not prevent the build from completing successfully.
 
