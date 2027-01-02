@@ -25,6 +25,13 @@ Feature: Favourites (feature-favourites)
 - What was kept, changed, or rejected (with reasoning): Kept the modular layout inside src/features/favourites/, added the /favourites route and header link, and changed the favourite button style to btn-outline to match src/index.css.
 - One thing that went wrong (and the fix): FavouritesPage.jsx initially imported Link from react-router-dom instead of react-router, and src/index.css had a syntax error and link styling issue that broke page styles until fixed.
 
+Week 9-11 (Favourites Offline Sync & PWA Shortcut)
+
+- Tool(s) used: Gemini
+- What was asked for: Review src/features/favourites/ files, vite.config.js, and README.md against Lab 9-11 offline requirements for matric 2413645 and update the AI usage log.
+- What was kept, changed, or rejected (with reasoning): Kept the group Workbox config and runtimeCaching rules intact; added the My favourites manifest shortcut, enabled includeMetadataChanges: true with hasPendingWrites and fromCache handling in Favourites, and documented Favourites under Firestore offline persistence in README.md.
+- One thing that went wrong (and the fix): Initial formatting responses broke copy-pasting (plain-text rules and nested code fences) before switching to a single fenced markdown block.
+
 ### 3. 2410829 — LUQMAN AZHAD BIN NAZRULHISAM
 
 **Firebase Setup and Configuration**
@@ -70,8 +77,7 @@ Feature: Queue Estimator
 - Tool(s) used: Gemini
 - What was asked for: Step by step guidance on structuring the Firestore `onSnapshot` hook and component inside `src/features/queue-estimator/`, configuring the `queueStatus` security rules, and debugging minor issues during local testing.
 - What was kept, changed, or rejected (with reasoning): Kept the modular layout inside `src/features/queue-estimator/`, the wait-time formula and styling the card.
-- - One thing that went wrong (and the fix): Shops without an `openOrders` field displayed `NaN` in the wait estimate, and saving queue updates failed when `updatedBy` was undefined. I fixed both by adding numeric fallback checks and defaulting `updatedBy` to `null`.
-
+- One thing that went wrong (and the fix): Shops without an `openOrders` field displayed `NaN` in the wait estimate, and saving queue updates failed when `updatedBy` was undefined. I fixed both by adding numeric fallback checks and defaulting `updatedBy` to `null`.
 
 5. Che Zulfadhli bin Che Ruslan
 
@@ -86,5 +92,5 @@ What was kept, changed, or rejected:
 
 -Updated CartPage.jsx to safely check typeof clearCart === 'function' and fall back to calling removeFromCart(line.item.id) for each item, so useCart.js / CartContext.jsx did not need to be modified.
 
-One thing the AI got wrong (and the fix): 
+One thing the AI got wrong (and the fix):
 -At first, the AI assumed the project was still saving orders to localStorage and suggested replacing checkout with addDoc, and later guessed that only ownerLoading caused the missing vendorOwnerUid. After checking the actual code (orders.js and useVendors.js), we saw that orders.js already wrote to Firestore and that the real reason the menu was empty was that useVendors.js only loaded the vendors collection, not the vendors/{id}/menu subcollection. This was fixed by adding a separate onSnapshot listener for vendors/{id}/menu inside VendorPage.jsx.

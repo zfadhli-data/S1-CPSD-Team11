@@ -8,13 +8,15 @@ import { useFavourites } from "./useFavourites.js";
 
 function FavouritesPage() {
   const { user } = useAuth();
-  const { toggleFavourite } = useFavourites();
+  const { isPending, toggleFavourite } = useFavourites();
   const [items, setItems] = useState([]);
+  const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user?.uid) {
       setItems([]);
+      setFromCache(false);
       setLoading(false);
       return;
     }
@@ -23,9 +25,11 @@ function FavouritesPage() {
     const favCollection = collection(db, "users", user.uid, "favourites");
     const unsubscribe = onSnapshot(
       favCollection,
+      { includeMetadataChanges: true },
       (snapshot) => {
         const rows = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
         setItems(rows);
+        setFromCache(snapshot.metadata.fromCache);
         setLoading(false);
       },
       () => {
@@ -53,6 +57,9 @@ function FavouritesPage() {
   return (
     <section className="page">
       <h1>Saved Favourites</h1>
+      {fromCache && (
+        <p className="cache-note">Saved copy from your last connection.</p>
+      )}
       {loading && <p className="muted">Loading favourites...</p>}
       {!loading && items.length === 0 && (
         <p className="muted">
@@ -66,6 +73,9 @@ function FavouritesPage() {
             <h3>{item.name || item.id}</h3>
             {typeof item.price === "number" && (
               <p className="price">RM {item.price.toFixed(2)}</p>
+            )}
+            {isPending(item.id) && (
+              <p className="pending-note">Waiting to sync</p>
             )}
             <button
               type="button"
